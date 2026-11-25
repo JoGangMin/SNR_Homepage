@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNR 스튜디오 — 녹음·믹싱·마스터링 (홈 시안 v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  방향: "라이너 노트". 앨범 속지처럼 활자와 목록이 주인공인 에디토리얼 지면.
+  - 종이색 배경(틴트), 먹색 글자, 강조색은 테이프 레드 하나만 (REC 램프에서 따옴)
+  - 제목: Hahmlet(한글 세리프) / 본문: IBM Plex Sans KR / 크레딧·수치: IBM Plex Mono (속지 표기 용도로만)
+  - 카드·그림자·글로우·그라데이션·이모지 없음. 구분은 여백과 괘선으로.
+*/
+:root{
+  --paper:oklch(96.5% 0.012 85);
+  --paper-2:oklch(93.5% 0.016 82);
+  --ink:oklch(23% 0.012 60);
+  --ink-2:oklch(42% 0.012 60);
+  --ink-3:oklch(56% 0.01 60);
+  --rule:oklch(84% 0.014 80);
+  --rec:oklch(56% 0.19 29);
+  --rec-ink:oklch(98% 0.01 85);
+  --serif:"Hahmlet",serif;
+  --sans:"IBM Plex Sans KR",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.25,1,.5,1);
+  --gut:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+.page{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.ph{background:oklch(90% 0.03 85);padding:0 .2em;border-radius:2px}
+.mono{font-family:var(--mono);font-size:.82em;letter-spacing:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+h2{font-size:clamp(26px,3.2vw,38px)}
+.link{text-decoration:none;border-bottom:1px solid var(--ink-3);padding-bottom:1px;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.link:hover{border-color:var(--rec);color:var(--rec)}
+
+/* 버튼: 1차(레드) 하나, 2차는 테두리, 나머지는 텍스트 링크 */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;font-weight:600;font-size:15px;text-decoration:none;border-radius:3px;transition:background .15s var(--ease),color .15s var(--ease)}
+.btn-1{background:var(--rec);color:var(--rec-ink)}
+.btn-1:hover{background:oklch(49% 0.18 29)}
+.btn-2{border:1px solid var(--ink);}
+.btn-2:hover{background:var(--ink);color:var(--paper)}
+.lamp{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* 헤더 */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:40px;height:64px}
+.logo{font-family:var(--serif);font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.logo small{font-family:var(--sans);font-weight:500;font-size:12px;color:var(--ink-3);margin-left:8px}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--ink)}
+.lang{font-size:13px;color:var(--ink-3)}
+.lang b{color:var(--ink)}
+.bar .btn{height:38px;padding:0 16px;font-size:14px}
+.menu{display:none;font-size:14px;font-weight:600}
+
+/* 히어로: 7:5. 왼쪽은 사실 문장, 오른쪽은 실제 최근 작업 기록 */
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:var(--gut);padding:72px 0 64px;border-bottom:1px solid var(--ink)}
+.hero h1{font-size:clamp(34px,5vw,64px);line-height:1.18;letter-spacing:-.02em;font-weight:600}
+.hero .say{margin-top:28px;font-size:18px;color:var(--ink-2);max-width:34em}
+.hero .acts{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+.log{align-self:end}
+.log-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:4px}
+.log-h b{font-size:14px}
+.log-h span{font-size:12px;color:var(--ink-3)}
+.log ol{list-style:none}
+.log li{display:grid;grid-template-columns:62px 1fr auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;align-items:baseline}
+.log li .d{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.log li .r{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.log li i{font-style:normal;color:var(--ink-3)}
+
+/* 섹션 공통: 섹션 무게에 따라 여백을 다르게 */
+.sec{display:grid;grid-template-columns:3fr 9fr;gap:var(--gut);border-bottom:1px solid var(--rule)}
+.sec>.side{padding-top:6px}
+.sec>.side .no{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.sec>.side h2{margin-top:8px}
+.sec>.side p{color:var(--ink-2);font-size:15px;margin-top:14px}
+.pad-l{padding:104px 0}.pad-m{padding:80px 0}.pad-s{padding:56px 0}
+
+/* 작업: 큰 대표작 1 + 색인표 */
+.works{display:grid;grid-template-columns:5fr 7fr;gap:40px}
+.feat .art{aspect-ratio:1;background:var(--paper-2);position:relative;overflow:hidden}
+.feat .art svg{position:absolute;inset:0;width:100%;height:100%}
+.feat .cap{margin-top:14px;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.feat .cap b{font-family:var(--serif);font-size:20px;display:block;font-weight:600}
+.feat .cap span{color:var(--ink-3)}
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filters button{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--rule);border-radius:2px;color:var(--ink-2)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table.idx{width:100%;border-collapse:collapse;font-size:15px}
+.idx th{font-weight:500;font-size:12px;color:var(--ink-3);text-align:left;padding:8px 0;border-bottom:1px solid var(--ink)}
+.idx td{padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.idx tr.row{cursor:pointer}
+.idx tr.row:hover td{color:var(--rec)}
+.idx td.t{font-weight:500}
+.idx td.a{color:var(--ink-2)}
+.idx td.y,.idx td.ro{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.idx tr.more td{padding:0;border-bottom:0}
+.idx .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease)}
+.idx .detail>div{overflow:hidden}
+.idx tr.open+tr.more .detail{grid-template-rows:1fr}
+.idx .detail-in{padding:6px 0 18px;display:flex;gap:18px;font-size:14px;color:var(--ink-2);flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.idx .detail-in a{font-weight:500}
+.works .all{margin-top:20px;font-size:14px}
+
+/* 믹싱 */
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.mix .lede{font-family:var(--serif);font-size:22px;line-height:1.55}
+.terms{border-top:1px solid var(--ink)}
+.terms div{display:grid;grid-template-columns:120px 1fr;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.terms dt{color:var(--ink-3)}
+.terms .price dd{font-family:var(--serif);font-size:24px;font-weight:600}
+.acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+/* 마스터링 A/B */
+.ab{background:var(--ink);color:var(--paper);padding:36px;border-radius:4px}
+.ab-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ab-tracks{display:flex;gap:2px;flex-wrap:wrap}
+.ab-tracks button{font-size:14px;padding:6px 12px;color:oklch(75% 0.01 80);border-bottom:1px solid transparent}
+.ab-tracks button[aria-pressed=true]{color:var(--paper);border-color:var(--paper)}
+.ab-meta{font-family:var(--mono);font-size:12px;color:oklch(68% 0.01 80);align-self:center}
+.wave{height:96px;display:flex;align-items:center;gap:2px;cursor:pointer;margin-bottom:26px}
+.wave i{flex:1;background:oklch(45% 0.01 80);min-width:0}
+.wave i.p{background:var(--paper)}
+.ab-ctrl{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.playbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border:1px solid var(--paper);border-radius:3px;font-weight:600;min-width:118px}
+.playbtn:hover{background:var(--paper);color:var(--ink)}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid oklch(50% 0.01 80);border-radius:3px;overflow:hidden}
+.seg button{height:46px;padding:0 26px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:oklch(72% 0.01 80);transition:background .15s var(--ease),color .15s var(--ease)}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.seg button[data-v=after][aria-pressed=true]{background:var(--rec);color:var(--rec-ink)}
+.ab label{font-size:14px;color:oklch(80% 0.01 80);display:flex;gap:8px;align-items:center;cursor:pointer}
+.ab .hint{margin-left:auto;font-size:12px;color:oklch(62% 0.01 80)}
+.ab .hint kbd{font-family:var(--mono);border:1px solid oklch(45% 0.01 80);padding:0 5px;border-radius:2px}
+.ab-foot{margin-top:22px;padding-top:16px;border-top:1px solid oklch(35% 0.01 80);font-size:13px;color:oklch(68% 0.01 80)}
+.master-below{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
+.master-below p{color:var(--ink-2)}
+
+/* 녹음 */
+.rec{display:grid;grid-template-columns:7fr 5fr;gap:48px}
+table.rate{width:100%;border-collapse:collapse}
+.rate td{padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.rate tr:first-child td{border-top:1px solid var(--ink)}
+.rate td:last-child{text-align:right;font-family:var(--mono);font-size:14px}
+.rate tr.main td{font-size:17px;font-weight:600}
+.rate tr.main td:last-child{font-family:var(--serif);font-size:26px}
+.rate small{display:block;font-weight:400;font-size:13px;color:var(--ink-3)}
+.rec .acts{display:flex;gap:16px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-naver{background:#03c75a;color:#fff}
+.btn-naver:hover{background:#02b350}
+.first-time{font-size:15px;color:var(--ink-2)}
+.first-time b{color:var(--ink);font-weight:600;display:block;margin-bottom:8px}
+.first-time ul{list-style:none}
+.first-time li{padding:8px 0;border-bottom:1px solid var(--rule)}
+
+/* 스튜디오: 크기가 다른 사진들 */
+.photos{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:88px;gap:10px}
+.photos figure{position:relative;background:var(--paper-2);overflow:hidden}
+.photos figure::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 11px,oklch(88% 0.015 82) 11px 12px)}
+.photos figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;background:var(--paper);padding:2px 8px}
+.p1{grid-column:1/8;grid-row:span 4}.p2{grid-column:8/13;grid-row:span 2}.p3{grid-column:8/11;grid-row:span 2}.p4{grid-column:11/13;grid-row:span 2}
+.p5{grid-column:1/5;grid-row:span 2}.p6{grid-column:5/13;grid-row:span 2}
+.studio-low{display:grid;grid-template-columns:7fr 5fr;gap:48px;margin-top:48px}
+.gear{columns:2;column-gap:32px}
+.gear section{break-inside:avoid;margin-bottom:22px}
+.gear h3{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+.gear li{list-style:none;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.gear li span{color:var(--ink-3);font-size:13px}
+.where .map{aspect-ratio:16/10;background:var(--paper-2);position:relative;margin-bottom:18px}
+.where .map::after{content:"네이버 지도 임베드";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--ink-3)}
+.where .map i{position:absolute;left:52%;top:46%;width:12px;height:12px;border-radius:50%;background:var(--rec)}
+.where dl div{display:grid;grid-template-columns:72px 1fr;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.where dt{color:var(--ink-3)}
+.where .acts{margin-top:14px;display:flex;gap:20px;font-size:14px}
+
+/* 엔지니어: 가로 행 */
+.people li{list-style:none;display:grid;grid-template-columns:140px 1fr 1.2fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--rule);align-items:start}
+.people li:first-child{border-top:1px solid var(--ink)}
+.people .face{aspect-ratio:4/5;background:var(--paper-2)}
+.people h3{font-size:22px}
+.people .role{font-size:14px;color:var(--ink-3);margin-top:4px}
+.people p{font-size:15px;color:var(--ink-2)}
+.people .cr{font-family:var(--mono);font-size:12px;color:var(--ink-2);line-height:1.9}
+
+/* 진행 */
+.steps{list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:48px 160px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);counter-increment:s;align-items:baseline}
+.steps li:first-child{border-top:1px solid var(--ink)}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+.steps b{font-weight:600}
+.steps span{color:var(--ink-2);font-size:15px}
+
+/* 후기: 큰 인용 1 + 작은 2 */
+.voices{display:grid;grid-template-columns:7fr 5fr;gap:48px}
+.voices blockquote{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.5;font-weight:400}
+.voices cite{display:block;margin-top:18px;font-style:normal;font-size:14px;color:var(--ink-3)}
+.voices .small blockquote{font-size:17px;font-family:var(--sans);line-height:1.65}
+.voices .small>div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.voices .small>div:first-child{padding-top:0}
+
+/* 문의 */
+.contact{display:grid;grid-template-columns:5fr 7fr;gap:var(--gut);padding:104px 0;border-bottom:1px solid var(--ink)}
+.contact h2{font-size:clamp(30px,4vw,48px)}
+.contact .say{margin-top:18px;color:var(--ink-2)}
+.ch{list-style:none;border-top:1px solid var(--ink)}
+.ch li a{display:grid;grid-template-columns:20px 1fr auto;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.ch li a:hover b{color:var(--rec)}
+.ch b{font-size:18px;font-weight:600;transition:color .15s var(--ease)}
+.ch span{font-size:14px;color:var(--ink-3)}
+.ch .k{width:12px;height:12px;border-radius:2px}
+.ch .go{font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+
+footer{padding:48px 0 120px;font-size:13px;color:var(--ink-3)}
+.foot{display:grid;grid-template-columns:6fr 3fr 3fr;gap:32px}
+.foot b{color:var(--ink);font-weight:600;display:block;margin-bottom:8px}
+.foot a{display:block;text-decoration:none;padding:2px 0}
+.foot a:hover{color:var(--ink)}
+.biz{margin-top:36px;line-height:1.9}
+
+/* 모바일 하단 바 (데스크톱에서는 헤더 버튼이 대신함) */
+.mbar{display:none}
+.hero>*,.sec>*,.works>*,.mix>*,.rec>*,.studio-low>*,.voices>*,.contact>*,.master-below>*{min-width:0}
+
+@media (max-width:960px){
+  nav,.lang,.bar .btn{display:none}.menu{display:block}
+  .wave{gap:1px}
+  .idx th:nth-child(4),.idx td.y{display:none}
+  .hero,.sec,.works,.mix,.rec,.studio-low,.voices,.contact,.master-below{grid-template-columns:1fr}
+  .hero{padding:44px 0 40px;gap:40px}
+  .pad-l{padding:64px 0}.pad-m{padding:52px 0}.pad-s{padding:40px 0}
+  .gear{columns:1}
+  .people li{grid-template-columns:96px 1fr}.people li>.cr{grid-column:2}
+  .steps li{grid-template-columns:32px 1fr}.steps li span{grid-column:2}
+  .foot{grid-template-columns:1fr}
+  .photos{grid-auto-rows:64px}
+  .ab{padding:22px}.ab .hint{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:30;border-top:1px solid var(--ink);background:var(--paper)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;font-weight:600;font-size:15px;text-decoration:none}
+  .mbar a:first-child{background:var(--rec);color:var(--rec-ink)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="page bar">
+    <a class="logo" href="#">SNR <small>녹음 · 믹싱 · 마스터링</small></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#mixing">믹싱</a><a href="#mastering">마스터링</a><a href="#recording">녹음</a>
+      <a href="#works">작업</a><a href="#studio">스튜디오</a><a href="#contact">문의</a>
+    </nav>
+    <span class="lang"><b>KO</b> / <a href="#" class="link" style="border:0">EN</a></span>
+    <a class="btn btn-1" href="#contact">작업 문의</a>
+    <button class="menu" aria-label="메뉴 열기">메뉴</button>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- 히어로: 사실 + 최근 작업 기록 -->
+<section class="hero">
+  <div>
+    <h1>합정동 지하 1층에서<br>녹음하고, 믹싱하고,<br>마스터링합니다.</h1>
+    <p class="say">엔지니어 <span class="ph">3</span>명이 일합니다. 올해 <span class="ph">48</span>곡을 믹싱했고, 그중 <span class="ph">12</span>곡이 기획사 타이틀곡이었습니다. 처음 음원을 내는 분도 똑같은 방에서, 똑같은 사람이 작업합니다.</p>
+    <div class="acts">
+      <a class="btn btn-1" href="#contact"><span class="lamp"></span>작업 문의</a>
+      <a class="link" href="#mastering">마스터링 전후 들어보기</a>
+    </div>
+  </div>
+  <div class="log" aria-label="최근 작업">
+    <div class="log-h"><b>최근 작업</b><span>11월 24일 업데이트</span></div>
+    <ol>
+      <li><span class="d">11.24</span><span>아티스트 A <i>— Title Track</i></span><span class="r">MIX MST</span></li>
+      <li><span class="d">11.19</span><span>아티스트 B <i>— Midnight</i></span><span class="r">MST</span></li>
+      <li><span class="d">11.12</span><span>아티스트 C <i>— 청춘</i></span><span class="r">REC MIX</span></li>
+      <li><span class="d">11.03</span><span>아티스트 D <i>— Blue Hour</i></span><span class="r">MIX</span></li>
+      <li><span class="d">10.28</span><span>아티스트 E <i>— 여름밤 (EP, 5곡)</i></span><span class="r">MST</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 작업 -->
+<section class="sec pad-l" id="works">
+  <div class="side">
+    <div class="no">01</div>
+    <h2>작업</h2>
+    <p>제목을 누르면 맡은 일과 들을 수 있는 곳이 나옵니다.</p>
+  </div>
+  <div class="works">
+    <div class="feat">
+      <div class="art" id="featArt"></div>
+      <div class="cap"><div><b id="featT">Title Track</b><span id="featA">아티스트 A · 2026</span></div><span class="mono" id="featR">MIX · MASTER</span></div>
+    </div>
+    <div>
+      <div class="filters" role="group" aria-label="역할로 거르기">
+        <button aria-pressed="true" data-f="ALL">전체</button><button aria-pressed="false" data-f="MIX">믹싱</button>
+        <button aria-pressed="false" data-f="MST">마스터링</button><button aria-pressed="false" data-f="REC">녹음</button>
+      </div>
+      <table class="idx">
+        <thead><tr><th>곡</th><th>아티스트</th><th>맡은 일</th><th>연도</th></tr></thead>
+        <tbody id="idx"></tbody>
+      </table>
+      <p class="all"><a class="link" href="#">작업 전체 <span class="ph">132</span>곡 보기</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 믹싱 -->
+<section class="sec pad-m" id="mixing">
+  <div class="side"><div class="no">02</div><h2>믹싱</h2></div>
+  <div>
+    <div class="mix">
+      <p class="lede">믹싱은 설명보다 결과로 판단하시는 게 맞습니다. 위 목록에서 같은 장르의 곡을 먼저 들어보시고, 비슷한 방향이면 연락 주세요.</p>
+      <dl class="terms">
+        <div class="price"><dt>곡당</dt><dd><span class="ph">40</span>만 원부터</dd></div>
+        <div><dt>기준</dt><dd>트랙 <span class="ph">24</span>개, 곡 길이 <span class="ph">5</span>분 이하</dd></div>
+        <div><dt>수정</dt><dd><span class="ph">2</span>회 포함, 이후 회당 <span class="ph">5</span>만 원</dd></div>
+        <div><dt>기간</dt><dd>파일 받은 날부터 <span class="ph">7</span>일</dd></div>
+        <div><dt>추가</dt><dd>보컬 튠, MR·Inst. 버전, 급행(<span class="ph">3</span>일)</dd></div>
+      </dl>
+    </div>
+    <div class="acts" style="margin-top:28px"><a class="btn btn-2" href="#contact">믹싱 견적 받기</a><a class="link" href="#">파일 준비하는 법</a></div>
+  </div>
+</section>
+
+<!-- 마스터링 -->
+<section class="sec pad-l" id="mastering">
+  <div class="side">
+    <div class="no">03</div>
+    <h2>마스터링</h2>
+    <p>재생 중에 전과 후를 바꿔 보세요. 같은 위치에서 이어집니다.</p>
+  </div>
+  <div>
+    <div class="ab" id="ab">
+      <div class="ab-top">
+        <div class="ab-tracks" id="abTracks" role="group" aria-label="곡 선택"></div>
+        <div class="ab-meta" id="abMeta"></div>
+      </div>
+      <div class="wave" id="wave" aria-label="재생 위치"></div>
+      <div class="ab-ctrl">
+        <button class="playbtn" id="play" aria-label="재생">재생</button>
+        <div class="seg" role="group" aria-label="전후 선택">
+          <button data-v="before" aria-pressed="true">BEFORE</button>
+          <button data-v="after" aria-pressed="false">AFTER</button>
+        </div>
+        <label><input type="checkbox" id="match" checked> 음량 맞춰서 듣기</label>
+        <span class="hint"><kbd>B</kbd> 전환</span>
+      </div>
+      <p class="ab-foot">음량을 맞추지 않으면 소리가 큰 쪽이 그냥 더 좋게 들립니다. 그래서 기본값은 같은 음량입니다. (시안용 합성 음원. 실제 작업물로 바뀝니다.)</p>
+    </div>
+    <div class="master-below">
+      <dl class="terms">
+        <div class="price"><dt>곡당</dt><dd><span class="ph">10</span>만 원부터</dd></div>
+        <div><dt>EP·앨범</dt><dd>4곡 이상 곡당 <span class="ph">8</span>만 원</dd></div>
+        <div><dt>수정</dt><dd><span class="ph">1</span>회 포함</dd></div>
+        <div><dt>기간</dt><dd><span class="ph">3–5</span>일</dd></div>
+      </dl>
+      <div>
+        <p>AI 마스터링이 더 싸고 빠릅니다. 저희는 곡을 먼저 듣고 어떤 방향이 좋을지 이야기한 뒤에 작업합니다. 결과가 마음에 들지 않으면 왜 그렇게 했는지 설명하고 다시 맞춥니다.</p>
+        <p style="margin-top:20px"><a class="btn btn-2" href="#contact">마스터링 맡기기</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 녹음 -->
+<section class="sec pad-m" id="recording">
+  <div class="side">
+    <div class="no">04</div>
+    <h2>녹음</h2>
+    <p>1프로(<span class="ph">3</span>시간) 단위로 예약합니다. 엔지니어가 함께 들어갑니다.</p>
+  </div>
+  <div class="rec">
+    <div>
+      <table class="rate">
+        <tr class="main"><td>1프로 · <span class="ph">3</span>시간<small>엔지니어 포함, 녹음 파일 정리까지</small></td><td><span class="ph">20</span>만 원</td></tr>
+        <tr><td>1시간 연장</td><td><span class="ph">60,000</span>원</td></tr>
+        <tr><td>밤 10시 이후 · 주말</td><td>+<span class="ph">20</span>%</td></tr>
+        <tr><td>보컬 튠 (메인 1트랙)</td><td><span class="ph">10</span>만 원</td></tr>
+      </table>
+      <div class="acts">
+        <a class="btn btn-naver" href="#">네이버에서 예약하기</a>
+        <a class="link" href="#contact">날짜 먼저 물어보기</a>
+      </div>
+    </div>
+    <div class="first-time">
+      <b>처음 녹음하신다면</b>
+      <ul>
+        <li>MR은 하루 전까지 카카오톡으로 보내 주세요. WAV면 좋고, MP3도 됩니다.</li>
+        <li>10분 일찍 오셔서 목을 푸셔도 됩니다. 물은 준비돼 있어요.</li>
+        <li>3시간이면 보통 한 곡 녹음과 기본 정리가 끝납니다.</li>
+        <li>취소는 하루 전까지 무료입니다. <a class="link" href="#">규정 전체</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 스튜디오 -->
+<section class="sec pad-l" id="studio">
+  <div class="side">
+    <div class="no">05</div>
+    <h2>스튜디오</h2>
+    <p>오시기 전에 방을 먼저 보세요.</p>
+  </div>
+  <div>
+    <div class="photos">
+      <figure class="p1"><figcaption>컨트롤룸</figcaption></figure>
+      <figure class="p2"><figcaption>보컬 부스</figcaption></figure>
+      <figure class="p3"><figcaption>녹음 중</figcaption></figure>
+      <figure class="p4"><figcaption>마이크</figcaption></figure>
+      <figure class="p5"><figcaption>라운지</figcaption></figure>
+      <figure class="p6"><figcaption>라이브룸</figcaption></figure>
+    </div>
+    <div class="studio-low">
+      <div>
+        <div class="gear">
+          <section><h3>마이크</h3><ul><li><span class="ph">Neumann U87 Ai</span><span>보컬</span></li><li><span class="ph">Neumann U47 fet</span><span>보컬, 킥</span></li><li><span class="ph">Shure SM7B</span><span>랩, 내레이션</span></li></ul></section>
+          <section><h3>프리앰프 · 아웃보드</h3><ul><li><span class="ph">Neve 1073</span><span>프리앰프</span></li><li><span class="ph">UA 1176</span><span>컴프레서</span></li><li><span class="ph">Teletronix LA-2A</span><span>컴프레서</span></li></ul></section>
+          <section><h3>모니터</h3><ul><li><span class="ph">ATC SCM25A</span><span>메인</span></li><li><span class="ph">Yamaha NS-10M</span><span>서브</span></li></ul></section>
+          <section><h3>DAW · 변환</h3><ul><li><span class="ph">Pro Tools Ultimate</span><span>DAW</span></li><li><span class="ph">Prism Sound</span><span>AD/DA</span></li></ul></section>
+        </div>
+        <p style="font-size:14px"><a class="link" href="#">장비 전체 목록</a></p>
+      </div>
+      <div class="where">
+        <div class="map"><i></i></div>
+        <dl>
+          <div><dt>주소</dt><dd><span class="ph">서울 마포구 OO로 00, 지하 1층</span></dd></div>
+          <div><dt>지하철</dt><dd><span class="ph">합정역 7번 출구에서 걸어서 4분</span></dd></div>
+          <div><dt>주차</dt><dd><span class="ph">건물 뒤 2대, 미리 말씀해 주세요</span></dd></div>
+          <div><dt>운영</dt><dd><span class="ph">매일 11시–23시, 예약제</span></dd></div>
+        </dl>
+        <div class="acts"><a class="link" href="#">네이버 지도</a><a class="link" href="#">카카오맵</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 엔지니어 -->
+<section class="sec pad-m" id="people">
+  <div class="side"><div class="no">06</div><h2>엔지니어</h2></div>
+  <ul class="people">
+    <li><div class="face"></div><div><h3><span class="ph">이름</span></h3><div class="role">믹싱, 마스터링 · 대표</div><p style="margin-top:12px"><span class="ph">OO스튜디오에서 9년 일했고 2023년에 이 방을 열었습니다.</span></p></div>
+      <div class="cr">아티스트 A — Title Track (Mix)<br>아티스트 F — 바다 (Mix, Master)<br>아티스트 K — Gravity (Master)<br><a class="link" href="#">참여작 전체</a></div></li>
+    <li><div class="face"></div><div><h3><span class="ph">이름</span></h3><div class="role">녹음, 믹싱</div><p style="margin-top:12px"><span class="ph">보컬 디렉팅을 주로 합니다.</span></p></div>
+      <div class="cr">아티스트 C — 청춘 (Rec, Mix)<br>아티스트 H — Letters (Rec)<br><a class="link" href="#">참여작 전체</a></div></li>
+  </ul>
+</section>
+
+<!-- 진행 -->
+<section class="sec pad-s">
+  <div class="side"><div class="no">07</div><h2>진행 순서</h2></div>
+  <ol class="steps">
+    <li><b>연락</b><span>곡 수, 트랙 수, 원하는 날짜만 알려 주시면 됩니다.</span></li>
+    <li><b>견적과 일정</b><span>보통 <span class="ph">2</span>시간 안에 답합니다. 파일 보내는 링크도 같이 드립니다.</span></li>
+    <li><b>작업과 수정</b><span>1차 결과를 들어보시고 고칠 부분을 말씀해 주세요.</span></li>
+    <li><b>납품</b><span>발매용 WAV와 필요한 버전(MR, Inst.)을 보내 드립니다.</span></li>
+  </ol>
+</section>
+
+<!-- 후기 -->
+<section class="sec pad-m">
+  <div class="side"><div class="no">08</div><h2>맡겨 본 분들</h2><p><a class="link" href="#">네이버 리뷰 <span class="ph">87</span>개 보기</a></p></div>
+  <div class="voices">
+    <div><blockquote>“<span class="ph">레퍼런스로 보낸 곡이 두 개였는데 둘이 꽤 달랐어요. 어느 쪽 느낌을 원하는지 먼저 물어봐 주셔서, 수정 없이 한 번에 끝났습니다.</span>”</blockquote><cite>김○○ · 싱글 믹싱, 마스터링 · 2026년 10월</cite></div>
+    <div class="small">
+      <div><blockquote>“<span class="ph">첫 발매라 샘플레이트가 뭔지도 몰랐는데, 파일 정리부터 알려 주셨어요.</span>”</blockquote><cite>이○○ · 첫 싱글 마스터링</cite></div>
+      <div><blockquote>“<span class="ph">3시간 안에 보컬 두 곡이 끝났습니다. 디렉팅이 편했어요.</span>”</blockquote><cite>박○○ · 보컬 녹음</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- 문의 -->
+<section class="contact" id="contact">
+  <div>
+    <h2>작업할 곡이 있으면<br>편한 방법으로 연락 주세요.</h2>
+    <p class="say">곡 수와 원하는 날짜만 알려 주셔도 견적이 나옵니다.</p>
+  </div>
+  <ul class="ch">
+    <li><a href="#"><span class="k" style="background:#fee500"></span><span><b>카카오톡</b><br><span>가장 빨리 답합니다</span></span><span class="go">채널 열기</span></a></li>
+    <li><a href="#"><span class="k" style="background:#03c75a"></span><span><b>네이버 예약</b><br><span>녹음 날짜를 바로 잡을 때</span></span><span class="go">예약하기</span></a></li>
+    <li><a href="#"><span class="k" style="background:var(--ink)"></span><span><b>문의 폼</b><br><span>곡 정보를 정리해서 보낼 때</span></span><span class="go">작성하기</span></a></li>
+    <li><a href="#"><span class="k" style="border:1px solid var(--ink)"></span><span><b><span class="ph">hello@snr.studio</span></b><br><span>파일 링크나 긴 설명이 있을 때</span></span><span class="go">메일 쓰기</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <div class="page">
+    <div class="foot">
+      <div><b>SNR 스튜디오</b><span class="ph">서울 마포구 OO로 00, 지하 1층</span><br><span class="ph">02-000-0000</span></div>
+      <div><b>서비스</b><a href="#mixing">믹싱</a><a href="#mastering">마스터링</a><a href="#recording">녹음</a><a href="#">자주 묻는 질문</a></div>
+      <div><b>채널</b><a href="#">카카오톡 채널</a><a href="#">네이버 플레이스</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+    </div>
+    <p class="biz">상호 <span class="ph">  </span> · 대표 <span class="ph">  </span> · 사업자등록번호 <span class="ph">  </span><br><a href="#" style="display:inline">개인정보처리방침</a> · <a href="#" style="display:inline">이용약관과 환불 규정</a></p>
+  </div>
+</footer>
+
+<div class="mbar"><a href="#contact"><span class="lamp"></span>작업 문의</a><a href="#recording">녹음 예약</a></div>
+
+<script>
+/* ---------- 작업 색인 (더미) ---------- */
+const works=[
+ ["Title Track","아티스트 A",2026,["MIX","MST"]],["Midnight","아티스트 B",2026,["MST"]],["청춘","아티스트 C",2026,["REC","MIX"]],
+ ["Blue Hour","아티스트 D",2026,["MIX"]],["여름밤","아티스트 E",2026,["MST"]],["Neon","아티스트 G",2026,["REC"]],
+ ["Letters","아티스트 H",2025,["REC","MIX","MST"]],["Drive","아티스트 I",2025,["MIX"]],["바다","아티스트 F",2025,["MIX","MST"]],
+ ["Gravity","아티스트 K",2025,["MST"]]
+];
+const label={MIX:"믹싱",MST:"마스터링",REC:"녹음"};
+/* 커버 자리: 곡마다 다른 단순 도형 (실제 앨범 커버로 교체) */
+function cover(i){const h=[28,210,85,250,60,180,15,140,230,100][i%10];
+ return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="앨범 커버 자리">
+ <rect width="100" height="100" fill="oklch(88% 0.03 ${h})"/>
+ <circle cx="${30+i*7%40}" cy="${35+i*13%30}" r="${18+i%3*6}" fill="oklch(45% 0.08 ${h})"/>
+ <rect x="0" y="${70-i%4*5}" width="100" height="2" fill="oklch(30% 0.02 ${h})"/></svg>`}
+const tb=document.getElementById('idx');let filt="ALL";
+function feature(i){const w=works[i];featArt.innerHTML=cover(i);featT.textContent=w[0];featA.textContent=`${w[1]} · ${w[2]}`;featR.textContent=w[3].map(r=>label[r]).join(' · ')}
+function render(){tb.innerHTML="";works.forEach((w,i)=>{if(filt!=="ALL"&&!w[3].includes(filt))return;
+ const tr=document.createElement('tr');tr.className='row';tr.tabIndex=0;
+ tr.innerHTML=`<td class="t">${w[0]}</td><td class="a">${w[1]}</td><td class="ro">${w[3].join(' ')}</td><td class="y">${w[2]}</td>`;
+ const more=document.createElement('tr');more.className='more';
+ more.innerHTML=`<td colspan="4"><div class="detail"><div><div class="detail-in"><span>맡은 일: ${w[3].map(r=>label[r]).join(', ')}</span><span>엔지니어: <span class="ph">이름</span></span><a class="link" href="#">Melon</a><a class="link" href="#">Spotify</a><a class="link" href="#">YouTube</a></div></div></div></td>`;
+ const tog=()=>{tr.classList.toggle('open');feature(i)};tr.onclick=tog;tr.onkeydown=e=>{if(e.key==='Enter')tog()};
+ tb.append(tr,more)})}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;
+ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();feature(0);
+
+/* ---------- 마스터링 A/B (Web Audio 합성 데모) ---------- */
+const tracks=[{t:"Title Track",m:"K-Pop · 118 BPM",bpm:118,root:45},{t:"Midnight",m:"R&B · 88 BPM",bpm:88,root:41},{t:"여름밤",m:"Indie Pop · 104 BPM",bpm:104,root:48}];
+let cur=0,ac,busB,busA,outB,outA,nb,playing=false,timer,step=0,nextT=0,isAfter=false;const LOOP=16;
+const abT=document.getElementById('abTracks');
+tracks.forEach((tr,k)=>{const b=document.createElement('button');b.textContent=tr.t;b.onclick=()=>sel(k);abT.appendChild(b)});
+const wave=document.getElementById('wave');const bars=[];
+for(let i=0;i<120;i++){const e=document.createElement('i');const v=Math.abs(Math.sin(i*.31)*.55+Math.sin(i*.07)*.35+Math.sin(i*1.7)*.15);
+ e.style.height=Math.max(6,v*100)+'%';wave.appendChild(e);bars.push(e)}
+function sel(k){cur=k;[...abT.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));abMeta.textContent=tracks[k].m;step=0;if(ac)nextT=ac.currentTime+.05}
+sel(0);
+function init(){ac=new (window.AudioContext||window.webkitAudioContext)();
+ busB=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;outB=ac.createGain();busB.connect(lp).connect(outB).connect(ac.destination);
+ busA=ac.createGain();const lo=ac.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=90;lo.gain.value=3;
+ const hi=ac.createBiquadFilter();hi.type='highshelf';hi.frequency.value=8000;hi.gain.value=4;
+ const c=ac.createDynamicsCompressor();c.threshold.value=-22;c.ratio.value=4;c.attack.value=.01;c.release.value=.15;
+ outA=ac.createGain();busA.connect(lo).connect(hi).connect(c).connect(outA).connect(ac.destination);
+ const b=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nb=b;mix(true)}
+function mix(now){if(!ac)return;const m=document.getElementById('match').checked,t=ac.currentTime;
+ outA.gain.setTargetAtTime(isAfter?(m?.62:1.15):0,t,now?0:.03);outB.gain.setTargetAtTime(isAfter?0:.55,t,now?0:.03)}
+function hit(type,t,f){[busB,busA].forEach(bus=>{
+ if(type==='kick'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(bus);o.start(t);o.stop(t+.4)}
+ else if(type==='hat'||type==='snare'){const s=ac.createBufferSource();s.buffer=nb;const fl=ac.createBiquadFilter();fl.type='highpass';fl.frequency.value=type==='hat'?7000:1500;const g=ac.createGain(),len=type==='hat'?.05:.18;g.gain.setValueAtTime(type==='hat'?.18:.45,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(fl).connect(g).connect(bus);s.start(t);s.stop(t+len+.02)}
+ else{const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=440*Math.pow(2,(f-69)/12);fl.type='lowpass';fl.frequency.value=type==='bass'?600:2400;const len=type==='bass'?.22:1.1,v=type==='bass'?.28:.07;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(fl).connect(g).connect(bus);o.start(t);o.stop(t+len+.05)}})}
+const prog=[0,-4,3,-2];
+function sched(){const tr=tracks[cur],sp=60/tr.bpm/4;
+ while(nextT<ac.currentTime+.12){const s=step%LOOP,bar=Math.floor(step/LOOP)%4,r=tr.root+prog[bar];
+  if(s%4===0)hit('kick',nextT);if(s===4||s===12)hit('snare',nextT);if(s%2===0)hit('hat',nextT);
+  if(s%4===0||s===10)hit('bass',nextT,r);if(s===0)[r+12,r+16,r+19].forEach(n=>hit('pad',nextT,n+12));nextT+=sp;step++}
+ const pos=((step%(LOOP*4))/(LOOP*4))*bars.length;bars.forEach((b,i)=>b.classList.toggle('p',i<pos))}
+const play=document.getElementById('play');
+function toggle(){if(!ac)init();
+ if(playing){clearInterval(timer);ac.suspend();playing=false;play.textContent='재생';play.setAttribute('aria-label','재생')}
+ else{ac.resume();nextT=ac.currentTime+.05;timer=setInterval(sched,25);playing=true;play.textContent='일시정지';play.setAttribute('aria-label','일시정지')}}
+play.onclick=toggle;
+const segs=document.querySelectorAll('.seg button');
+function ab(v){isAfter=v==='after';segs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));mix()}
+segs.forEach(b=>b.onclick=()=>ab(b.dataset.v));
+document.getElementById('match').onchange=()=>mix();
+wave.onclick=e=>{const r=wave.getBoundingClientRect();step=Math.floor((e.clientX-r.left)/r.width*LOOP*4)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='b'||e.key==='B')ab(isAfter?'before':'after')});
+</script>
+</body>
+</html>

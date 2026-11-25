@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNR Studio — 홈 시안 v1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#0d0d0f; --bg2:#141417; --line:#26262b; --text:#ececef; --sub:#9a9aa3;
+  --accent:#ff5a1f; --accent2:#ffb38a; --radius:14px;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:10px 0 14px}
+.lead{color:var(--sub);max-width:640px}
+section{padding:110px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#ff7340}
+.btn-ghost{border:1px solid #3a3a42}
+.btn-ghost:hover{border-color:var(--text)}
+.btn-kakao{background:#fee500;color:#191919}
+.btn-naver{background:#03c75a;color:#fff}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(13,13,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;letter-spacing:.08em;font-size:18px}
+.logo span{color:var(--accent)}
+.gnb{display:flex;gap:30px;font-size:15px;color:#cfcfd6}
+.gnb a:hover{color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;font-size:12px;overflow:hidden}
+.lang button{padding:6px 12px;color:var(--sub)}
+.lang .on{background:var(--text);color:var(--bg);font-weight:700}
+.menu-btn{display:none;font-size:22px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;border-top:0;padding-top:68px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0,var(--bg) 75%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,7vw,88px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:#c4c4cc;max-width:560px}
+.hero .ctas{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.hero .tags{display:flex;gap:10px;margin-top:56px;color:var(--sub);font-size:13px;flex-wrap:wrap}
+.hero .tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+
+/* credits */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.more{color:var(--sub);font-size:14px;border-bottom:1px solid #444;padding-bottom:2px}
+.more:hover{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cover{aspect-ratio:1;border-radius:10px;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s}
+.cover:hover{transform:translateY(-4px)}
+.cover .art{position:absolute;inset:0}
+.cover .meta{position:absolute;inset:auto 0 0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:12px;opacity:0;transition:.25s}
+.cover:hover .meta{opacity:1}
+.cover .meta b{display:block;font-size:13px}
+.role{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.14);margin:4px 4px 0 0}
+.cover .new{position:absolute;top:10px;left:10px;background:var(--accent);font-size:10px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.06em}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;display:flex;flex-direction:column;gap:14px;transition:.25s}
+.card:hover{border-color:#3d3d45}
+.card .num{font-size:13px;color:var(--sub);font-weight:600}
+.card h3{font-size:26px;letter-spacing:-.02em}
+.card .proof{font-size:13px;color:var(--accent2);font-weight:600}
+.card p{color:var(--sub);font-size:15px;flex:1}
+.price{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.price b{font-size:22px}
+.price small{color:var(--sub);font-size:12px}
+.card .go{font-weight:600;font-size:14px;color:#fff}
+.card .go:hover{color:var(--accent)}
+
+/* A/B player */
+.ab{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.player{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px}
+.tracks{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tracks button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--sub)}
+.tracks .on{border-color:var(--text);color:var(--text)}
+.now{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.now .mini{width:64px;height:64px;border-radius:8px;flex:none}
+.now b{display:block}
+.now span{color:var(--sub);font-size:13px}
+.wave{height:84px;display:flex;align-items:center;gap:2px;margin-bottom:18px;cursor:pointer}
+.wave i{flex:1;background:#3a3a42;border-radius:2px;transition:background .15s}
+.wave i.p{background:var(--accent)}
+.ctrl{display:flex;align-items:center;gap:16px}
+.play{width:56px;height:56px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:20px;flex:none}
+.toggle{flex:1;display:grid;grid-template-columns:1fr 1fr;background:#0b0b0d;border:1px solid var(--line);border-radius:999px;padding:4px;position:relative}
+.toggle button{position:relative;z-index:2;padding:12px;font-weight:700;font-size:14px;color:var(--sub);transition:color .2s}
+.toggle button.on{color:#fff}
+.toggle .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#33333a;transition:transform .25s cubic-bezier(.4,1.4,.6,1)}
+.toggle.after .knob{transform:translateX(100%);background:var(--accent)}
+.opts{display:flex;justify-content:space-between;margin-top:18px;font-size:13px;color:var(--sub);flex-wrap:wrap;gap:8px}
+.opts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.kbd{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:11px}
+.note{font-size:12px;color:#6d6d76;margin-top:14px}
+.checks{margin-top:26px;display:grid;gap:12px}
+.checks div{display:flex;gap:12px;color:#c4c4cc}
+.checks div::before{content:"✓";color:var(--accent);font-weight:800}
+
+/* recording */
+.rec{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:stretch}
+.room{border-radius:var(--radius);min-height:380px;background:linear-gradient(135deg,#2b1d16,#121214 60%),#1a1a1d;position:relative;overflow:hidden}
+.room::before{content:"룸 사진 자리";position:absolute;left:24px;bottom:20px;color:#77777f;font-size:13px}
+.room::after{content:"";position:absolute;width:60%;height:70%;right:-10%;top:-10%;background:radial-gradient(circle,rgba(255,90,31,.28),transparent 65%)}
+.rate{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.rate table{width:100%;border-collapse:collapse;margin:18px 0 26px;font-size:15px}
+.rate td{padding:14px 0;border-bottom:1px solid var(--line)}
+.rate td:last-child{text-align:right;font-weight:700}
+.rate .big td{font-size:18px}
+.rate .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* studio */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.gallery figure{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer}
+.g1{grid-row:span 2}.g5{grid-column:span 2}
+.shot{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,hsl(var(--h) 70% 50% / .35),transparent 60%),linear-gradient(150deg,#232328,#111113);transition:transform .5s}
+.gallery figure:hover .shot{transform:scale(1.04)}
+.shot.video::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.gallery figcaption{position:absolute;left:16px;bottom:14px;font-size:13px;font-weight:600;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:6px}
+.studio-info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.gear,.loc{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius)}
+.gear{padding:30px}
+.gear-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap}
+.gtabs button{font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.gtabs .on{border-color:var(--text);color:var(--text)}
+.gear ul{list-style:none;margin-bottom:20px}
+.gear li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gear li span{color:var(--sub);font-size:13px}
+.loc{display:grid;grid-template-rows:180px auto;overflow:hidden}
+.map{position:relative;background:repeating-linear-gradient(0deg,transparent 0 38px,#1f1f24 38px 39px),repeating-linear-gradient(90deg,transparent 0 38px,#1f1f24 38px 39px),#17171a}
+.map .pin{position:absolute;left:50%;top:45%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 8px rgba(255,90,31,.25),0 0 0 18px rgba(255,90,31,.1)}
+.maplabel{position:absolute;left:14px;bottom:10px;font-size:11px;color:#6d6d76}
+.loc-body{padding:24px 30px 30px}
+.loc-body p{color:#c4c4cc;margin:6px 0 12px}
+.loc-body ul{list-style:none;font-size:14px;margin-bottom:18px}
+.loc-body li{padding:5px 0;color:#c4c4cc}
+.loc-body li span{display:inline-block;width:64px;color:var(--sub)}
+.loc-body .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* engineers */
+.eng{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.person .ph{aspect-ratio:4/5;border-radius:var(--radius);background:linear-gradient(160deg,#26262c,#141417);margin-bottom:16px;position:relative}
+.person .ph::after{content:"사진";position:absolute;inset:0;display:grid;place-items:center;color:#55555d;font-size:13px}
+.person b{font-size:19px}
+.person .r{color:var(--accent2);font-size:13px;font-weight:600;margin:2px 0 8px}
+.person p{color:var(--sub);font-size:14px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.step{padding:28px 24px 0 0;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.step::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.step b{font-size:19px;display:block;margin-bottom:6px}
+.step p{color:var(--sub);font-size:14px}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.quote .stars{color:var(--accent);letter-spacing:2px;font-size:13px}
+.quote p{margin:14px 0 18px;font-size:15px}
+.quote small{color:var(--sub)}
+
+/* final cta */
+.final{text-align:center;padding:140px 0}
+.final h2{font-size:clamp(34px,5vw,60px)}
+.final .ctas{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:56px 0 100px;color:var(--sub);font-size:13px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer b{color:var(--text);display:block;margin-bottom:10px}
+footer a{display:block;margin:4px 0}
+footer a:hover{color:#fff}
+.biz{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;line-height:1.9}
+
+/* floating */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.fab a{box-shadow:0 8px 24px rgba(0,0,0,.45)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:20px;max-width:760px;width:100%;display:grid;grid-template-columns:300px 1fr;overflow:hidden;position:relative}
+.mbox .art{min-height:300px}
+.mbody{padding:30px}
+.mbody h3{font-size:26px;letter-spacing:-.02em}
+.mbody .who{color:var(--sub);margin-bottom:16px}
+.mbody dl{display:grid;grid-template-columns:90px 1fr;gap:8px;font-size:14px;margin:18px 0}
+.mbody dt{color:var(--sub)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px}
+.links a:hover{border-color:var(--text)}
+.close{position:absolute;top:12px;right:14px;font-size:26px;color:var(--sub);z-index:2}
+
+.mock-note{position:fixed;left:16px;bottom:16px;z-index:60;background:#1d1d22;border:1px solid var(--line);color:var(--sub);font-size:11px;padding:6px 10px;border-radius:6px}
+
+@media (max-width:960px){
+  .gnb,.lang{display:none}.menu-btn{display:block}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .svc,.eng,.rev{grid-template-columns:1fr}
+  .ab,.rec{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:30px}
+  .foot{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,160px)}.g1{grid-row:span 1;grid-column:span 2}.g5{grid-column:span 2}
+  .studio-info{grid-template-columns:1fr}
+  .mbox{grid-template-columns:1fr}.mbox .art{min-height:200px}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">SNR<span>.</span>STUDIO</a>
+    <nav class="gnb">
+      <a href="#services">믹싱</a><a href="#mastering">마스터링</a><a href="#recording">녹음</a>
+      <a href="#works">작업</a><a href="#studio">스튜디오</a><a href="#services">가격</a><a href="#contact">문의</a>
+    </nav>
+    <div class="lang"><button class="on">KO</button><button>EN</button></div>
+    <button class="menu-btn" aria-label="메뉴">☰</button>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <canvas id="bg"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Recording · Mixing · Mastering — Seoul</div>
+    <h1>발매 직전의<br><em>마지막 한 끗</em>까지.</h1>
+    <p>[스튜디오 한 줄 소개] 기획사 타이틀곡부터 첫 싱글까지, 곡이 가진 소리를 끝까지 끌어올립니다.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#works">▶ 작업 들어보기</a>
+      <a class="btn btn-ghost" href="#contact">문의하기</a>
+    </div>
+    <div class="tags"><span>참여곡 [000]+</span><span>Dolby Atmos [가능 시]</span><span>평균 회신 [2]시간</span></div>
+  </div>
+</section>
+
+<!-- 2. CREDITS -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Selected Works</div><h2>함께 만든 음악</h2>
+      <p class="lead">커버를 누르면 맡은 역할과 스트리밍 링크를 볼 수 있습니다.</p></div>
+      <a class="more" href="#">전체 작업 보기 →</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- 3. SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Services</div><h2>무엇을 맡기시겠어요?</h2></div></div>
+    <div class="svc">
+      <div class="card">
+        <div class="num">01 — MIXING</div><h3>믹싱</h3>
+        <div class="proof">결과물로 증명합니다</div>
+        <p>트랙 사이의 균형, 공간, 다이내믹을 정리해 곡이 의도한 감정이 정확히 들리게 만듭니다.</p>
+        <div class="price"><div><small>곡당</small><br><b>[00]만 원~</b></div><small>수정 [2]회 · 납기 [7]일</small></div>
+        <a class="go" href="#">작업곡 들어보기 →</a>
+      </div>
+      <div class="card">
+        <div class="num">02 — MASTERING</div><h3>마스터링</h3>
+        <div class="proof">전후를 직접 비교하세요</div>
+        <p>스트리밍 플랫폼에 맞는 음량과 질감으로, 어떤 스피커에서도 완성된 소리로 들리게 합니다.</p>
+        <div class="price"><div><small>곡당</small><br><b>[00]만 원~</b></div><small>EP·앨범 할인</small></div>
+        <a class="go" href="#mastering">Before / After 듣기 →</a>
+      </div>
+      <div class="card">
+        <div class="num">03 — RECORDING</div><h3>녹음</h3>
+        <div class="proof">1프로 단위 예약</div>
+        <p>보컬·악기·내레이션 녹음. 엔지니어가 함께해 디렉팅과 테이크 정리까지 도와드립니다.</p>
+        <div class="price"><div><small>1프로 ([3]시간)</small><br><b>[00]만 원</b></div><small>엔지니어 포함</small></div>
+        <a class="go" href="#recording">요금·예약 보기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MASTERING A/B -->
+<section id="mastering">
+  <div class="wrap ab">
+    <div>
+      <div class="eyebrow">Before / After</div>
+      <h2>마스터링 전과 후,<br>같은 음량으로 비교하세요.</h2>
+      <p class="lead">소리가 커지면 무조건 좋게 들립니다. 그래서 음량을 맞춘 상태로 들려드립니다. 재생 중에 바꿔도 같은 위치에서 이어집니다.</p>
+      <div class="checks">
+        <div>재생 위치를 유지한 채 즉시 전환</div>
+        <div>음량 맞춤 비교(기본값)</div>
+        <div>장르별 대표 곡 30~60초</div>
+      </div>
+    </div>
+    <div class="player">
+      <div class="tracks" id="tracks"></div>
+      <div class="now"><div class="mini" id="mini"></div><div><b id="tTitle"></b><span id="tSub"></span></div></div>
+      <div class="wave" id="wave"></div>
+      <div class="ctrl">
+        <button class="play" id="play" aria-label="재생">▶</button>
+        <div class="toggle" id="toggle">
+          <span class="knob"></span>
+          <button class="on" data-v="before">BEFORE</button>
+          <button data-v="after">AFTER</button>
+        </div>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="match" checked> 음량 맞춤</label>
+        <span><span class="kbd">Space</span> 재생 · <span class="kbd">B</span> 전환</span>
+      </div>
+      <div class="note">※ 시안용으로 브라우저가 합성한 데모 음원입니다. 실제 마스터링 전후 음원으로 교체됩니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. RECORDING -->
+<section id="recording">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Recording</div><h2>녹음은 1프로 단위로<br>바로 예약하세요.</h2></div></div>
+    <div class="rec">
+      <div class="room"></div>
+      <div class="rate">
+        <b>녹음 요금</b>
+        <table>
+          <tr class="big"><td>1프로 ([3]시간, 엔지니어 포함)</td><td>[00]만 원</td></tr>
+          <tr><td>추가 1시간</td><td>[0]만 원</td></tr>
+          <tr><td>야간·주말</td><td>+[00]%</td></tr>
+          <tr><td>보컬 튠 (메인 1트랙)</td><td>[00]만 원</td></tr>
+        </table>
+        <div class="row">
+          <a class="btn btn-naver" href="#">N 네이버로 예약하기</a>
+          <a class="btn btn-ghost" href="#">카카오톡으로 먼저 상담</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5-1. STUDIO: 공간·장비·위치 -->
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">The Studio</div><h2>소리가 만들어지는 곳</h2>
+      <p class="lead">컨트롤룸, 보컬 부스, 녹음하는 모습까지. 오시기 전에 미리 둘러보세요.</p></div>
+      <a class="more" href="#">스튜디오 전체 보기 →</a>
+    </div>
+    <div class="gallery">
+      <figure class="g1"><div class="shot" style="--h:22"></div><figcaption>컨트롤룸</figcaption></figure>
+      <figure class="g2"><div class="shot" style="--h:200"></div><figcaption>보컬 부스</figcaption></figure>
+      <figure class="g3"><div class="shot" style="--h:340"></div><figcaption>녹음 중 · [아티스트]</figcaption></figure>
+      <figure class="g4"><div class="shot" style="--h:30"></div><figcaption>라이브룸</figcaption></figure>
+      <figure class="g5"><div class="shot video" style="--h:260"></div><figcaption>▶ 스튜디오 30초 영상</figcaption></figure>
+    </div>
+
+    <div class="studio-info">
+      <div class="gear">
+        <div class="gear-head"><b>주요 장비</b>
+          <div class="gtabs" id="gtabs"></div>
+        </div>
+        <ul id="glist"></ul>
+        <a class="more" href="#">전체 장비 리스트 →</a>
+      </div>
+      <div class="loc">
+        <div class="map"><span class="pin"></span><span class="maplabel">지도 자리 (네이버 지도 임베드)</span></div>
+        <div class="loc-body">
+          <b>오시는 길</b>
+          <p>[서울시 OO구 OO로 00, B1]</p>
+          <ul>
+            <li><span>지하철</span>[OO역 0번 출구 도보 0분]</li>
+            <li><span>주차</span>[건물 내 0대 무료 · 사전 문의]</li>
+            <li><span>운영</span>[매일 10:00–22:00 · 예약제]</li>
+          </ul>
+          <div class="row"><a class="btn btn-naver" href="#">네이버 지도</a><a class="btn btn-ghost" href="#">카카오맵</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ENGINEERS -->
+<section id="engineers">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Engineers</div><h2>작업하는 사람들</h2></div><a class="more" href="#">스튜디오·장비 보기 →</a></div>
+    <div class="eng">
+      <div class="person"><div class="ph"></div><b>[엔지니어 이름]</b><div class="r">Mixing · Mastering</div><p>[대표 경력 2~3줄. 예: OO, OO 타이틀곡 믹싱 / 前 OO스튜디오]</p></div>
+      <div class="person"><div class="ph"></div><b>[엔지니어 이름]</b><div class="r">Recording · Mixing</div><p>[대표 경력 2~3줄]</p></div>
+      <div class="person"><div class="ph"></div><b>[엔지니어 이름]</b><div class="r">Mastering</div><p>[대표 경력 2~3줄]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PROCESS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Process</div><h2>처음이어도 어렵지 않게</h2><p class="lead">문의부터 납품까지 네 단계면 끝납니다.</p></div></div>
+    <div class="steps">
+      <div class="step"><b>문의</b><p>카카오톡이나 폼으로 곡 수, 트랙 수, 희망 일정을 알려주세요.</p></div>
+      <div class="step"><b>견적·일정 확정</b><p>[2]시간 안에 견적을 드리고, 파일 보내는 방법을 안내합니다.</p></div>
+      <div class="step"><b>작업·수정</b><p>1차 결과물을 드리고 수정 [2]회까지 함께 다듬습니다.</p></div>
+      <div class="step"><b>납품</b><p>발매용 최종 파일과 MR·Inst. 버전을 전달합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. REVIEWS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Reviews</div><h2>먼저 맡겨본 분들</h2></div><a class="more" href="#">네이버 리뷰 더보기 →</a></div>
+    <div class="rev">
+      <div class="quote"><div class="stars">★★★★★</div><p>“[후기 예시] 레퍼런스를 정확히 이해하고, 수정 요청에도 빠르게 반영해주셨어요.”</p><small>김○○ · 믹싱+마스터링</small></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>“[후기 예시] 첫 발매라 아무것도 몰랐는데 파일 준비부터 차근차근 알려주셨습니다.”</p><small>이○○ · 첫 싱글 마스터링</small></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>“[후기 예시] 3시간 안에 보컬 녹음이 끝났고 디렉팅이 정말 편했어요.”</p><small>박○○ · 보컬 녹음</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FINAL CTA -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>작업할 곡이 있나요?</h2>
+    <p class="lead" style="margin:0 auto">곡 정보만 알려주시면 [2]시간 안에 견적을 드립니다.</p>
+    <div class="ctas">
+      <a class="btn btn-kakao" href="#">카카오톡으로 문의</a>
+      <a class="btn btn-naver" href="#">녹음 예약 (네이버)</a>
+      <a class="btn btn-ghost" href="#">문의 폼 작성</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b>SNR.STUDIO</b>[주소] · [가까운 역 도보 0분]<br>운영 [10:00–22:00] · 주차 [가능]<br>[email@domain.com]</div>
+      <div><b>Services</b><a href="#">믹싱</a><a href="#">마스터링</a><a href="#">녹음</a><a href="#">가격</a><a href="#">자주 묻는 질문</a></div>
+      <div><b>Channels</b><a href="#">카카오톡 채널</a><a href="#">네이버 플레이스</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+    </div>
+    <div class="biz">상호 [ ] · 대표 [ ] · 사업자등록번호 [ ] · 통신판매업 [ ]<br><a href="#" style="display:inline">개인정보처리방침</a> · <a href="#" style="display:inline">이용약관·환불규정</a> · © 2026 SNR Studio</div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="btn btn-kakao" href="#">💬 카카오톡 문의</a>
+  <a class="btn btn-naver" href="#">녹음 예약</a>
+</div>
+<div class="mock-note">홈 시안 v1 · 2026-11-25</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <button class="close" id="mclose" aria-label="닫기">×</button>
+    <div class="art" id="mart"></div>
+    <div class="mbody">
+      <h3 id="mtitle"></h3><div class="who" id="martist"></div>
+      <div id="mroles"></div>
+      <dl><dt>발매</dt><dd id="mdate"></dd><dt>장르</dt><dd id="mgenre"></dd><dt>엔지니어</dt><dd>[엔지니어 이름]</dd></dl>
+      <div class="links"><a href="#">Melon</a><a href="#">Spotify</a><a href="#">YouTube</a><a href="#">Apple Music</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- 크레딧 그리드 (더미 데이터) ---------- */
+const works=[
+ ["Artist A","Title Track","2026.11","K-Pop",["MIX","MASTER"],1],["Artist B","Midnight","2026.10","R&B",["MASTER"],1],
+ ["Artist C","청춘","2026.10","Indie Rock",["REC","MIX"],0],["Artist D","Blue Hour","2026.09","Ballad",["MIX"],0],
+ ["Artist E","Run","2026.08","Hip-Hop",["MIX","MASTER"],0],["Artist F","여름밤","2026.08","Indie Pop",["MASTER"],0],
+ ["Artist G","Neon","2026.07","K-Pop",["REC"],0],["Artist H","Letters","2026.06","Acoustic",["REC","MIX","MASTER"],0],
+ ["Artist I","Drive","2026.05","Synth-Pop",["MIX"],0],["Artist J","바다","2026.04","Ballad",["MASTER"],0],
+ ["Artist K","Gravity","2026.03","R&B",["MIX","MASTER"],0],["Artist L","Home","2026.02","Folk",["REC","MIX"],0]
+];
+const art=i=>{const h=(i*47+12)%360,h2=(h+60)%360;
+ return `radial-gradient(circle at ${20+i*7%60}% ${30+i*11%50}%,hsl(${h} 80% 60% / .9),transparent 55%),linear-gradient(${i*30}deg,hsl(${h2} 45% 22%),hsl(${h} 35% 10%))`;};
+const grid=document.getElementById('grid');
+works.forEach((w,i)=>{
+ const d=document.createElement('div');d.className='cover';
+ d.innerHTML=`<div class="art" style="background:${art(i)}"></div>${w[5]?'<span class="new">NEW</span>':''}
+  <div class="meta"><b>${w[1]}</b>${w[0]}<br>${w[4].map(r=>`<span class="role">${r}</span>`).join('')}</div>`;
+ d.onclick=()=>openModal(i);grid.appendChild(d);
+});
+const modal=document.getElementById('modal');
+function openModal(i){const w=works[i];
+ document.getElementById('mart').style.background=art(i);
+ document.getElementById('mtitle').textContent=w[1];document.getElementById('martist').textContent=w[0];
+ document.getElementById('mdate').textContent=w[2];document.getElementById('mgenre').textContent=w[3];
+ document.getElementById('mroles').innerHTML=w[4].map(r=>`<span class="role" style="background:var(--accent)">${r}</span>`).join('');
+ modal.classList.add('open');}
+document.getElementById('mclose').onclick=()=>modal.classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+
+/* ---------- 주요 장비 탭 (더미 데이터) ---------- */
+const gear={"마이크":[["[Neumann U87 Ai]","보컬"],["[Neumann U47 fet]","보컬·킥"],["[Shure SM7B]","랩·내레이션"],["[Royer R-121]","기타 앰프"]],
+ "프리앰프·아웃보드":[["[Neve 1073]","프리앰프"],["[Universal Audio 1176]","컴프레서"],["[Teletronix LA-2A]","컴프레서"],["[Pultec EQP-1A]","EQ"]],
+ "모니터":[["[ATC SCM25A]","메인 모니터"],["[Yamaha NS-10M]","서브"],["[Auratone 5C]","체크용"]],
+ "DAW·컨버터":[["[Pro Tools Ultimate]","DAW"],["[Avid MTRX Studio]","인터페이스"],["[Prism Sound]","AD/DA"]]};
+const gtabs=document.getElementById('gtabs'),glist=document.getElementById('glist');
+function selGear(k){[...gtabs.children].forEach(b=>b.classList.toggle('on',b.textContent===k));
+ glist.innerHTML=gear[k].map(g=>`<li>${g[0]}<span>${g[1]}</span></li>`).join('')}
+Object.keys(gear).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>selGear(k);gtabs.appendChild(b)});
+selGear("마이크");
+
+/* ---------- 히어로 배경 파형 ---------- */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');
+function rs(){cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+(function draw(t){cx.clearRect(0,0,cv.width,cv.height);const W=cv.width,H=cv.height;
+ for(let k=0;k<3;k++){cx.beginPath();cx.strokeStyle=k?`rgba(255,255,255,${.08+k*.04})`:'rgba(255,90,31,.7)';cx.lineWidth=(k?1:2)*devicePixelRatio;
+  for(let x=0;x<=W;x+=6){const y=H*.55+Math.sin(x*.004+t*.0006*(k+1))*H*.08*(1+k*.4)*Math.sin(x*.0011+t*.0003)+Math.sin(x*.013+t*.002)*12;
+   x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}
+ requestAnimationFrame(draw)})(0);
+
+/* ---------- A/B 플레이어 (Web Audio 합성 데모) ---------- */
+const tracks=[{t:"Title Track",a:"Artist A · K-Pop",bpm:118,root:45,i:0},{t:"Midnight",a:"Artist B · R&B",bpm:88,root:41,i:1},{t:"여름밤",a:"Artist F · Indie Pop",bpm:104,root:48,i:5}];
+let cur=0,ac,busB,busA,outB,outA,playing=false,timer,step=0,nextT=0,startT=0,isAfter=false;
+const LOOP=16; // 16 steps per bar, 4 bars
+const tWrap=document.getElementById('tracks');
+tracks.forEach((tr,k)=>{const b=document.createElement('button');b.textContent=tr.t;b.onclick=()=>selTrack(k);tWrap.appendChild(b)});
+const wave=document.getElementById('wave');const bars=[];
+for(let i=0;i<72;i++){const e=document.createElement('i');e.style.height=(20+Math.abs(Math.sin(i*.7)*50+Math.sin(i*.23)*30))+'%';wave.appendChild(e);bars.push(e)}
+function selTrack(k){cur=k;[...tWrap.children].forEach((b,j)=>b.classList.toggle('on',j===k));
+ const tr=tracks[k];document.getElementById('tTitle').textContent=tr.t;document.getElementById('tSub').textContent=tr.a;
+ document.getElementById('mini').style.background=art(tr.i);step=0;if(ac)nextT=ac.currentTime+.05}
+selTrack(0);
+
+function initAudio(){
+ ac=new (window.AudioContext||window.webkitAudioContext)();
+ // BEFORE: 어둡고 다이내믹이 정리되지 않은 소리
+ busB=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
+ outB=ac.createGain();busB.connect(lp).connect(outB).connect(ac.destination);
+ // AFTER: 저역·고역 보정 + 컴프레션
+ busA=ac.createGain();const lo=ac.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=90;lo.gain.value=3;
+ const hi=ac.createBiquadFilter();hi.type='highshelf';hi.frequency.value=8000;hi.gain.value=4;
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-22;comp.ratio.value=4;comp.attack.value=.01;comp.release.value=.15;
+ outA=ac.createGain();busA.connect(lo).connect(hi).connect(comp).connect(outA).connect(ac.destination);
+ applyMix(true);
+}
+function applyMix(now){if(!ac)return;const t=ac.currentTime,m=document.getElementById('match').checked;
+ const gA=isAfter?(m?0.62:1.15):0, gB=isAfter?0:0.55;
+ outA.gain.setTargetAtTime(gA,t,now?0:.03);outB.gain.setTargetAtTime(gB,t,now?0:.03)}
+const noiseBuf=()=>{const b=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+let nb;
+function hit(type,t,f){
+ [busB,busA].forEach(bus=>{
+  if(type==='kick'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
+   g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(bus);o.start(t);o.stop(t+.4)}
+  if(type==='hat'||type==='snare'){const s=ac.createBufferSource();s.buffer=nb;const fl=ac.createBiquadFilter();fl.type='highpass';fl.frequency.value=type==='hat'?7000:1500;
+   const g=ac.createGain();const len=type==='hat'?.05:.18;g.gain.setValueAtTime(type==='hat'?.18:.45,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+   s.connect(fl).connect(g).connect(bus);s.start(t);s.stop(t+len+.02)}
+  if(type==='bass'||type==='pad'){const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();o.type='sawtooth';
+   o.frequency.value=440*Math.pow(2,(f-69)/12);fl.type='lowpass';fl.frequency.value=type==='bass'?600:2400;
+   const len=type==='bass'?.22:1.1,v=type==='bass'?.28:.07;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);
+   o.connect(fl).connect(g).connect(bus);o.start(t);o.stop(t+len+.05)}
+ })}
+const prog=[0,-4,3,-2];
+function sched(){const tr=tracks[cur],sp=60/tr.bpm/4;
+ while(nextT<ac.currentTime+.12){const s=step%LOOP,bar=Math.floor(step/LOOP)%4,r=tr.root+prog[bar];
+  if(s%4===0)hit('kick',nextT);if(s===4||s===12)hit('snare',nextT);if(s%2===0)hit('hat',nextT);
+  if(s%4===0||s===10)hit('bass',nextT,r);if(s===0)[r+12,r+16,r+19].forEach(n=>hit('pad',nextT,n+12));
+  nextT+=sp;step++}
+ const pos=((step%(LOOP*4))/(LOOP*4))*bars.length;bars.forEach((b,i)=>b.classList.toggle('p',i<pos))}
+function toggleplay(){if(!ac){initAudio();nb=noiseBuf()}
+ if(playing){clearInterval(timer);ac.suspend();playing=false;play.textContent='▶'}
+ else{ac.resume();nextT=ac.currentTime+.05;timer=setInterval(sched,25);playing=true;play.textContent='❚❚'}}
+const play=document.getElementById('play');play.onclick=toggleplay;
+const tg=document.getElementById('toggle');
+function setAB(v){isAfter=v==='after';tg.classList.toggle('after',isAfter);
+ tg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));applyMix()}
+tg.querySelectorAll('button').forEach(b=>b.onclick=()=>setAB(b.dataset.v));
+document.getElementById('match').onchange=()=>applyMix();
+wave.onclick=e=>{const r=wave.getBoundingClientRect();step=Math.floor((e.clientX-r.left)/r.width*LOOP*4)};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(e.code==='Space'&&document.getElementById('mastering').getBoundingClientRect().top<innerHeight){e.preventDefault();toggleplay()}
+ if(e.key==='b'||e.key==='B')setAB(isAfter?'before':'after');
+ if(e.key==='Escape')modal.classList.remove('open')});
+</script>
+</body>
+</html>
