@@ -57,16 +57,21 @@
       cx.clearRect(0, 0, W, H);
       cx.strokeStyle = getComputedStyle(root).color; cx.lineWidth = Math.max(2 * dpr, W * 0.0042); // 로고 선 굵기(폭의 약 0.66%)보다 조금 가늘게 cx.lineJoin = "miter";
       cx.beginPath();
-      // 꺾이는 점은 정확히 지나가고, 그 사이를 step 간격으로 흔든다
+      // 꺾이는 점은 정확히 지나가고, 그 사이를 선의 길이를 따라 step 간격으로 흔든다.
+      // 흔드는 방향은 선에 수직: 가로선은 위아래로, 기운 양끝은 옆으로 흔들린다
+      // (오른쪽 끝처럼 왼쪽으로 내려가는 선도, 세로에 가까운 선도 똑같이 흔들리게)
+      var arc = 0;
       for (var j = 0; j < v.length - 1; j++) {
-        var a = v[j], b = v[j + 1], n = Math.max(1, Math.round((b[0] - a[0]) / step));
+        var a = v[j], b = v[j + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var nx = -dy / len, ny = dx / len, n = Math.max(1, Math.round(len / step));
         for (var q = 0; q <= n; q++) {
           if (q === n && j < v.length - 2) continue;
-          var x = a[0] + (b[0] - a[0]) * q / n, y = a[1] + (b[1] - a[1]) * q / n, i = Math.round(x / step);
-          var e = energy[i] || 0, off = (amp + e * H * 0.22) * noise(i, now);
+          var x = a[0] + dx * q / n, y = a[1] + dy * q / n, k = Math.round((arc + len * q / n) / step);
+          var e = energy[Math.round(x / step)] || 0, off = (amp + e * H * 0.22) * noise(k, now);
           if (q === 0 || q === n) off = 0; // 꺾이는 점(로고 모양)은 늘 제자리
-          (j === 0 && q === 0) ? cx.moveTo(x, y + off) : cx.lineTo(x, y + off);
+          (j === 0 && q === 0) ? cx.moveTo(x + nx * off, y + ny * off) : cx.lineTo(x + nx * off, y + ny * off);
         }
+        arc += len;
       }
       cx.stroke();
       for (var m = 0; m < energy.length; m++) { energy[m] *= 0.93; if (energy[m] > 0.01) live = true; }
