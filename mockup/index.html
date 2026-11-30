@@ -13,7 +13,7 @@
 <!-- 이 파일은 mockup/build.py가 만든다. 고칠 때는 mockup/src/를 고치고 다시 만든다 -->
 <link rel="stylesheet" href="../design-system/snr.css">
 </head>
-<body>
+<body data-page="index">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-header">
@@ -32,7 +32,7 @@
 <!-- 히어로: 잡음이 걷히며 로고가 되는 첫 화면. 화면을 꽉 채운다 -->
 <section class="hero hero--full page" data-snr="noise-signal" data-shape="logo" data-repeat="4000">
   <div class="hero__bar">
-    <span class="hero__place"><span class="hero__bar-more">서울 마포구 </span>망원로 70, 지하 1층</span>
+    <a class="hero__place" href="studio.html#location"><span class="hero__bar-more">서울 마포구 </span>망원로 70, 지하 1층</a>
     <span class="hero__readout" aria-hidden="true">S/N <b data-part="db">0</b> dB</span>
   </div>
   <div class="hero__stage">

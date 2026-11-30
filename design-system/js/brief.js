@@ -24,7 +24,7 @@
     var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
     var services = $$("[data-service]"), options = $$("[data-option]");
     var songs = $('[data-part="songs"] input'), sessions = $('[data-part="sessions"] input');
-    var lines = $('[data-part="lines"]'), total = $('[data-part="total"]'), status = $('[data-part="status"]');
+    var lines = $('[data-part="lines"]'), total = $('[data-part="total"]'), status = $('[data-part="status"]'), barTotal = $('[data-part="bar-total"]');
     var field = function (n) { var el = root.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
 
     function picked() { return services.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).map(function (b) { return b.dataset.service; }); }
@@ -62,6 +62,7 @@
         row.append(dt, dd); lines.appendChild(row);
       });
       total.textContent = q.sum ? won(q.sum) : "—";
+      if (barTotal) barTotal.textContent = q.sum ? won(q.sum) + "원부터" : "작업을 골라 주세요"; // 휴대폰 하단 바에도 같은 금액
       return q;
     }
 

@@ -147,7 +147,7 @@
 .works-index table { width: 100%; font-size: var(--size-row); }
 .works-index th { font-weight: 500; font-size: 12px; color: var(--fg-3); text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line-strong); }
 .works-index td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
-.works-index__title button { font-weight: 600; text-align: left; }
+.works-index__title button { width: 100%; font-weight: 600; text-align: left; } /* 짧은 곡 이름도 칸 전체를 누를 수 있게 */
 .works-index__title button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .works-index__artist { color: var(--fg-2); }
 .works-index__role, .works-index__year { font-family: var(--font-latin); font-style: italic; font-weight: 700; font-size: 12px; color: var(--fg-3); white-space: nowrap; letter-spacing: .06em; }
@@ -188,6 +188,11 @@
 /* 페이지 맨 위(하위 페이지): 섹션 머리 + 한 문단 */
 .page-intro { padding-top: 72px; }
 .page-intro .lede { max-width: 34em; }
+/* 서비스 페이지 첫 화면: 가격과 다음 행동을 바로 보이게 */
+.intro-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin-top: 28px; font-size: var(--size-small); color: var(--fg-3); }
+.intro-price b { margin-left: 4px; font-size: var(--size-row); font-weight: 700; color: var(--fg); }
+.intro-price .link { color: var(--fg-2); }
+.page-intro:has(+ .section--flush) { padding-bottom: 32px; } /* 바로 아래가 여백 없는 섹션이면 붙지 않게 */
 @media (max-width: 960px) { .page-intro { padding-top: 40px; } }
 
 /* 마지막 행동 유도: 페이지 끝마다 같은 모양 */
@@ -263,6 +268,8 @@
     transform: skewX(-10deg); /* 로고 글자(Montserrat 이탤릭)와 같은 기울기. 한글 글꼴엔 기울인 꼴이 없어 형태를 기울인다 */ }
 }
 .hero__place { font-size: var(--size-meta); color: var(--fg-3); }
+a.hero__place { text-decoration: none; border-bottom: 1px solid var(--fg-4); transition: color var(--motion-fast) var(--motion-ease); }
+a.hero__place:hover { color: var(--fg); }
 .hero__readout { font-family: var(--font-latin); font-style: italic; font-weight: 700; font-size: 12px; letter-spacing: .08em; color: var(--fg-3); }
 .hero__readout b { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--fg); font-size: 15px; display: inline-block; min-width: 2.2em; text-align: right; }
 .hero__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-inline: calc(50% - 50vw); padding-inline: var(--safe-l) var(--safe-r); }
@@ -527,6 +534,34 @@ textarea.input { min-height: 84px; resize: vertical; line-height: 1.6; }
   /* 페이지 맨 아래 내용이 바에 가리지 않게 */
   body { padding-bottom: var(--mobile-bar-space); }
   .site-footer { padding-bottom: 32px; } /* 아래 여백은 위 body 여백이 대신한다 */
+}
+
+/* 견적 페이지: "견적 내기·녹음 예약" 대신 지금 고른 예상 금액과 보내기 버튼을 띄운다(이미 견적 페이지라서) */
+.mobile-bar--brief { display: none; }
+@media (max-width: 960px) {
+  [data-page="contact"] .mobile-bar:not(.mobile-bar--brief) { display: none; }
+  .mobile-bar.mobile-bar--brief { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .mobile-bar--brief span { padding-left: 12px; font-size: var(--size-small); color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mobile-bar--brief b { margin-left: 6px; color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mobile-bar.mobile-bar--brief a { padding: 0 20px; background: var(--fg); color: var(--bg); border: 0; }
+}
+
+/* =========================================================
+   손가락으로 누르는 기기: 작은 글자 링크·칩·버튼도 누르는 범위를 44px 안팎으로 넓힌다
+   (보이는 크기는 그대로. 누르는 범위만 넓힘)
+   ========================================================= */
+@media (pointer: coarse) {
+  .link, .hero__place { position: relative; }
+  .link::after, .hero__place::after { content: ""; position: absolute; inset: -12px -6px; }
+  .chip { padding-block: 12px; }
+  .brief .chips .chip { padding-block: 13px; }
+  .stepper button { width: 44px; height: 44px; }
+  .works-index__title button { padding-block: 12px; margin-block: -12px; }
+  .site-footer__cols a { padding: 9px 0; }
+  .site-footer__biz a { position: relative; }
+  .site-footer__biz a::after { content: ""; position: absolute; inset: -12px -4px; }
+  .tabs button { position: relative; }
+  .tabs button::after { content: ""; position: absolute; inset: -12px -6px; } /* 밑줄 위치는 그대로 두고 누르는 범위만 */
 }
 
 /* 시안 표시(개발 중에만) */

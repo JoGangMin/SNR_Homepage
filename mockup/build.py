@@ -20,7 +20,7 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
     for s in meta.get("scripts", "").split():
         files += SCRIPTS[s].split("|")
     out = (layout.replace("{{title}}", meta["title"]).replace("{{description}}", meta.get("description", ""))
-           .replace("{{nav}}", nav).replace("{{body}}", body)
+           .replace("{{nav}}", nav).replace("{{page}}", key).replace("{{body}}", body)
            .replace("{{scripts}}", "\n".join('<script src="%s"></script>' % f for f in files)))
     (ROOT / (key + ".html")).write_text(out, encoding="utf-8")
     print("mockup/%s.html" % key)

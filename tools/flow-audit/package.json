@@ -1,0 +1,1 @@
+{ "name": "snr-flow-audit", "private": true, "description": "SNR 시안 고객 동선 점검", "dependencies": { "playwright-core": "^1.65.1" } }
