@@ -249,25 +249,28 @@
   min-height: calc(100svh - var(--shape-header-h)); padding-top: 28px; padding-bottom: 28px;
 }
 /* 살아 있는 로고: 원본 로고와 같은 비율의 상자. 글자는 SVG, 테두리는 위아래로 여유를 둔 캔버스(잡음이 잘리지 않게) */
-.logo-live { position: relative; width: min(100%, 1180px); margin-inline: auto; aspect-ratio: 312.93 / 76.55; color: var(--fg); }
+/* 화면 폭을 꽉 채우되(본문 최대 폭을 넘어 화면 끝 여백까지), 화면 높이가 낮으면 높이에 맞춘다 */
+.logo-live { position: relative; width: min(100%, calc((100svh - var(--shape-header-h) - 220px) * 4.088)); margin-inline: auto; aspect-ratio: 312.93 / 76.55; color: var(--fg); }
 .logo-live canvas { position: absolute; left: 0; right: 0; top: -22%; height: 144%; width: 100%; }
 .logo-live__mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
 .hero__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .hero__readout { color: var(--fg-3); font-size: 12px; }
 .hero__readout b { font-variant-numeric: tabular-nums; color: var(--fg); font-size: 15px; display: inline-block; min-width: 2.2em; text-align: right; }
-.hero__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.hero__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
-.hero__foot .hero__say { margin-top: 10px; }
-.hero__foot .actions { margin-top: 24px; }
-/* 아래로 내리라는 표시: 글자 아래 세로선 하나 */
-.hero__scroll { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--fg-3); text-decoration: none; font-size: 11px; }
-.hero__scroll::after { content: ""; width: 1px; height: 48px; background: currentColor; }
+.hero__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-inline: calc(50% - 50vw); padding-inline: var(--space-gutter); }
+/* 아래로 내리라는 안내: 가운데 아래. 세로선 위로 짧은 선이 세 번 흘러내리고 멈춘다(움직임 줄이기면 멈춘 채) */
+.hero__scroll { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--fg-3); text-decoration: none; text-align: center; }
+.hero__scroll .caption { font-size: 11px; color: var(--fg-2); }
+.hero__scroll-text { font-size: var(--size-meta); }
+.hero__scroll-line { position: relative; width: 1px; height: 44px; margin-top: 4px; background: var(--line); overflow: hidden; }
+.hero__scroll-line::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: var(--fg); transform: translateY(-100%); animation: scroll-cue 1.8s var(--motion-ease) .8s 3; }
+@keyframes scroll-cue { to { transform: translateY(260%); } }
 .hero__scroll:hover { color: var(--fg); }
 @media (max-width: 960px) {
   /* 모바일 하단 바(56px)에 가리지 않게 그만큼 뺀 높이 */
   .hero--full { min-height: calc(100svh - var(--shape-header-h) - 56px); padding-top: 18px; }
-  .hero__foot { grid-template-columns: 1fr; }
-  .hero__scroll { display: none; }
+}
+@media (max-width: 600px) {
+  .hero__bar-more { display: none; } /* 좁은 화면에서는 동네 이름만 */
 }
 
 /* =========================================================
