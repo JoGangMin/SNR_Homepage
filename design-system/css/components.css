@@ -260,7 +260,13 @@
 .hero__readout { color: var(--fg-3); font-size: 12px; }
 .hero__readout b { color: var(--fg); font-size: 15px; display: inline-block; min-width: 2.2em; text-align: right; }
 .hero__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.hero__big { font-family: var(--font-latin); font-style: italic; font-weight: 900; font-size: clamp(30px, 8vw, 132px); line-height: .9; letter-spacing: -.01em; text-transform: uppercase; }
+/* 테두리 안 큰 글자: 로고 글자(SNR Sound)처럼 대소문자 섞어, 굵은 이탤릭, 넓은 자간, 한 줄로 폭을 꽉 채운다.
+   글자 크기는 noise-signal.js가 테두리 안 폭에 맞춘다(data-fit). 960px 이하에서는 두 줄 */
+.hero__big { display: inline-block; white-space: nowrap; font-family: var(--font-latin); font-style: italic; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: .07em; }
+@media (max-width: 960px) {
+  .hero__big { white-space: normal; font-size: clamp(26px, 8.4vw, 56px); line-height: 1.02; }
+  .hero__big span { display: block; }
+}
 .hero__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
 .hero__foot .hero__say { margin-top: 10px; }
 .hero__foot .actions { margin-top: 24px; }

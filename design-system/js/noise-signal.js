@@ -28,9 +28,19 @@
       var v = [[0, H - 1], [s, base]];
       peaks.forEach(function (p) { var x = s + (W - s) * p; v.push([x - pk * 0.66, base], [x - pk * 0.5, base + pk * 0.88], [x, base - pk], [x + pk * 0.29, base]); });
       v.push([W, base], [W - s, H - 1]);
-      root.style.setProperty("--sig-top", Math.round((base + pk * 0.88) / dpr + 16) + "px");
+      root.style.setProperty("--sig-top", Math.round((base + pk * 0.88) / dpr + 6) + "px"); // 로고처럼 꺾인 끝 바로 아래에서 글자 시작
       root.style.setProperty("--sig-side", Math.round(s / dpr) + "px");
       return v;
+    }
+    // data-fit 글자를 테두리 안 폭에 꼭 맞춘다(넓은 화면에서 한 줄). 좁은 화면은 CSS 크기 그대로
+    var fitEl = root.querySelector("[data-fit]"), narrow = window.matchMedia("(max-width: 960px)");
+    function fit() {
+      if (!fitEl) return;
+      if (narrow.matches) { fitEl.style.fontSize = ""; return; }
+      var box = fitEl.parentNode, cs = getComputedStyle(box);
+      var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var now = parseFloat(getComputedStyle(fitEl).fontSize), want = Math.floor(now * avail / fitEl.scrollWidth * 0.99);
+      if (Math.abs(want - now) > 1) fitEl.style.fontSize = want + "px";
     }
     function size() {
       dpr = window.devicePixelRatio || 1;
@@ -45,7 +55,7 @@
       var ease = 1 - Math.pow(1 - k, 3);
       var amp = (1 - ease) * H * 0.14, v = frame(), step = 3 * dpr, seg = 0, live = amp > 0.5;
       cx.clearRect(0, 0, W, H);
-      cx.strokeStyle = getComputedStyle(root).color; cx.lineWidth = 2 * dpr; cx.lineJoin = "miter";
+      cx.strokeStyle = getComputedStyle(root).color; cx.lineWidth = Math.max(2 * dpr, W * 0.0042); // 로고 선 굵기(폭의 약 0.66%)보다 조금 가늘게 cx.lineJoin = "miter";
       cx.beginPath();
       // 꺾이는 점은 정확히 지나가고, 그 사이를 step 간격으로 흔든다
       for (var j = 0; j < v.length - 1; j++) {
@@ -73,7 +83,8 @@
 
     size();
     root.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") stir(e.clientX); });
-    if ("ResizeObserver" in window) new ResizeObserver(function () { size(); if (!running) render(performance.now(), start === null ? 0 : 1, false); }).observe(cv);
+    if ("ResizeObserver" in window) new ResizeObserver(function () { size(); if (!running) render(performance.now(), start === null ? 0 : 1, false); fit(); }).observe(cv);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); // 웹폰트가 늦게 오면 폭이 바뀐다
     var start = null;
     var go = function () { start = performance.now(); run(); };
     if ("IntersectionObserver" in window && !reduce) {
