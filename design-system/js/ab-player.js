@@ -268,7 +268,7 @@
       var frame = this.root.dataset.idle === "frame", base = frame ? H * 0.42 : mid, pk = H * (frame ? 0.3 : 0.32), s = frame ? H * 0.12 : 0;
       cx.moveTo(0, frame ? H - 1 : mid); if (frame) cx.lineTo(s, base);
       [0.38, 0.62].forEach(function (p) { var x = W * p; cx.lineTo(x - pk * 0.66, base); cx.lineTo(x - pk * 0.5, base + pk * 0.88); cx.lineTo(x, base - pk); cx.lineTo(x + pk * 0.29, base); });
-      if (frame) { cx.lineTo(W - s, base); cx.lineTo(W, H - 1); } else cx.lineTo(W, mid);
+      if (frame) { cx.lineTo(W, base); cx.lineTo(W - s, H - 1); } else cx.lineTo(W, mid);
     }
     cx.stroke();
     var f = this.engine ? this.engine.pos() : 0;

@@ -16,7 +16,8 @@
       d += " L" + (x - pk * 0.66) + " " + base + " L" + (x - pk * 0.5) + " " + (base + pk * 0.88) +
            " L" + x + " " + (base - pk) + " L" + (x + pk * 0.29) + " " + base;
     });
-    return d + " L" + (w - slant * 0.22) + " " + base + " L" + w + " " + h;
+    // 양끝은 로고처럼 같은 방향(/)으로 기운다: 왼쪽은 아래→위, 오른쪽은 위→아래로 왼쪽을 향해
+    return d + " L" + w + " " + base + " L" + (w - slant * 0.22) + " " + h;
   }
 
   function draw(svg) {

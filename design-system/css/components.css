@@ -244,8 +244,13 @@
    잡음 → 신호(히어로). noise-signal.js와 함께 쓴다
    .hero--full: 첫 화면을 꽉 채우고, 스크롤하면 다음 내용이 나온다
    ========================================================= */
-.noise-signal { position: relative; height: clamp(130px, 17vw, 250px); color: var(--fg); }
+.noise-signal { position: relative; color: var(--fg); }
 .noise-signal canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 테두리 안 글자 자리. 로고처럼 글자가 테두리를 꽉 채우게, 테두리 높이는 글자가 정한다
+   (noise-signal.js가 피크 아래 위치 --sig-top, 기운 끝의 폭 --sig-side를 알려 준다) */
+/* 아래 여백 0: 로고처럼 기운 양끝이 큰 글자 아랫줄에서 끝난다 */
+.noise-signal__inside { position: relative; padding: var(--sig-top, 110px) calc(var(--sig-side, 60px) + 2.5%) 2px; text-align: center; }
+.hero__tagline { margin-top: clamp(12px, 1.6vw, 22px); text-align: center; font-size: clamp(11px, 1.5vw, 22px); letter-spacing: .2em; }
 
 .hero--full {
   display: flex; flex-direction: column; gap: 24px;
@@ -255,7 +260,7 @@
 .hero__readout { color: var(--fg-3); font-size: 12px; }
 .hero__readout b { color: var(--fg); font-size: 15px; display: inline-block; min-width: 2.2em; text-align: right; }
 .hero__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.hero__big { font-family: var(--font-latin); font-style: italic; font-weight: 900; font-size: clamp(40px, 9.2vw, 150px); line-height: .9; letter-spacing: -.01em; text-transform: uppercase; margin-top: 10px; }
+.hero__big { font-family: var(--font-latin); font-style: italic; font-weight: 900; font-size: clamp(30px, 8vw, 132px); line-height: .9; letter-spacing: -.01em; text-transform: uppercase; }
 .hero__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
 .hero__foot .hero__say { margin-top: 10px; }
 .hero__foot .actions { margin-top: 24px; }
