@@ -87,7 +87,8 @@
    사이트 헤더
    ========================================================= */
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
-.site-header__bar { display: flex; align-items: center; gap: 36px; height: var(--shape-header-h); }
+/* 헤더는 본문 최대 폭과 상관없이 화면 끝 여백까지 넓힌다(홈 히어로 로고와 같은 양끝) */
+.site-header__bar { display: flex; align-items: center; gap: 36px; height: var(--shape-header-h); max-width: none; }
 .site-header__logo { margin-right: auto; height: 34px; }
 .site-header__logo img { height: 100%; width: auto; }
 .site-header__nav { display: flex; gap: 28px; font-size: 15px; color: var(--fg-2); }
@@ -259,13 +260,19 @@
 .hero__readout { font-family: var(--font-latin); font-style: italic; font-weight: 700; font-size: 12px; letter-spacing: .08em; color: var(--fg-3); }
 .hero__readout b { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--fg); font-size: 15px; display: inline-block; min-width: 2.2em; text-align: right; }
 .hero__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-inline: calc(50% - 50vw); padding-inline: var(--space-gutter); }
-/* 아래로 내리라는 안내: 가운데 아래. 세로선 위로 짧은 선이 세 번 흘러내리고 멈춘다(움직임 줄이기면 멈춘 채) */
-.hero__scroll { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--fg-3); text-decoration: none; text-align: center; }
-.hero__scroll-text { font-size: var(--size-meta); line-height: 1.5; }
-.hero__scroll-line { position: relative; width: 1px; height: 40px; background: var(--line); overflow: hidden; }
-.hero__scroll-line::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: var(--fg); transform: translateY(-100%); animation: scroll-cue 1.8s var(--motion-ease) .8s 3; }
-@keyframes scroll-cue { to { transform: translateY(260%); } }
+/* 아래로 내리라는 안내: 가운데 아래 아이콘 하나.
+   마우스가 있는 기기는 휠이 굴러가는 마우스, 터치 기기는 아래 화살표. 세 번 움직이고 멈춘다(움직임 줄이기면 멈춘 채) */
+.hero__scroll { align-self: center; display: grid; place-items: center; width: 48px; height: 56px; color: var(--fg-2); }
 .hero__scroll:hover { color: var(--fg); }
+.hero__scroll svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hero__scroll-mouse line { stroke-width: 2; animation: scroll-wheel 1.6s var(--motion-ease) .8s 3; }
+.hero__scroll-arrow { display: none; animation: scroll-arrow 1.6s var(--motion-ease) .8s 3; }
+@keyframes scroll-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes scroll-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (hover: none), (pointer: coarse) {
+  .hero__scroll-mouse { display: none; }
+  .hero__scroll-arrow { display: block; }
+}
 @media (max-width: 960px) {
   /* 모바일 하단 바(56px)에 가리지 않게 그만큼 뺀 높이 */
   .hero--full { min-height: calc(100svh - var(--shape-header-h) - 56px); padding-top: 20px; padding-bottom: 28px; }
