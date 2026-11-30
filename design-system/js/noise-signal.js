@@ -1,13 +1,12 @@
 /* 잡음 → 신호: 이름(Signal-to-Noise Ratio)을 그대로 보여 주는 히어로 그림.
-   처음에는 잡음이 섞인 선이 흔들리다가, 잡음이 걷히면서 로고 테두리 모양의 신호선만 남는다.
+   처음에는 잡음이 섞인 선이 흔들리다가, 잡음이 걷히면서 로고 윗줄 모양의 신호선만 남는다.
    컴퓨터에서 마우스를 올리면 그 근처에 잡음이 다시 일었다가 가라앉는다.
    휴대폰(터치)에서는 만지는 반응 없이 처음 한 번 걷히는 장면만 보여 준다(스크롤을 방해하지 않게).
 
-   <div class="noise-signal" data-snr="noise-signal" data-peaks=".42,.78">
-     <canvas></canvas>
-     <span class="noise-signal__readout caption">S/N <b data-part="db">0</b> dB</span>
-     <div class="noise-signal__inside"> … 테두리 안에 들어갈 글자 … </div>
-   </div>
+   <section data-snr="noise-signal" data-peaks=".42,.78">        ← 히어로 전체에 단다(마우스 반응 범위)
+     … <span>S/N <b data-part="db">0</b> dB</span>                  ← 숫자 표시(선택)
+     … <div class="noise-signal"><canvas></canvas></div>           ← 선이 그려질 자리
+   </section>
    움직임 줄이기를 켠 사용자에게는 처음부터 깨끗한 신호선만 보인다. */
 (function () {
   var SNR = (window.SNR = window.SNR || {});
@@ -18,12 +17,12 @@
     var peaks = (root.dataset.peaks || ".42,.78").split(",").map(Number);
     var DUR = 1800, MAXDB = +root.dataset.db || 96, energy = [], W = 0, H = 0, dpr = 1, running = false, seed = Math.random() * 1000;
 
-    // 로고 테두리를 x에 대한 꺾은선으로(signal.js와 같은 비율)
+    // 로고 윗줄 모양: 가로선 하나에 피크 두 개(위치 .42, .78은 로고에서 잰 값).
+    // 피크는 받침선에서 아래로 살짝 꺾였다가(0.88) 위로 솟고(1) 바로 돌아온다
     function frame() {
-      // 히어로는 테두리 안에 글자가 들어가므로 받침선을 위로 올리고 피크를 낮춘다(아래 꺾임이 글자에 닿지 않게)
-      var base = H * 0.3, s = (H - 1 - base) * 0.21, pk = H * 0.2, v = [[0, H - 1], [s, base]];
+      var base = H * 0.56, pk = H * 0.34, v = [[0, base]];
       peaks.forEach(function (p) { var x = W * p; v.push([x - pk * 0.66, base], [x - pk * 0.5, base + pk * 0.88], [x, base - pk], [x + pk * 0.29, base]); });
-      v.push([W - s, base], [W, H - 1]);
+      v.push([W, base]);
       return v;
     }
     function size() {
@@ -37,7 +36,7 @@
     function draw() { var now = performance.now(); render(now, reduce || start === null ? (start === null ? 0 : 1) : Math.min(1, (now - start) / DUR), true); }
     function render(now, k, loop) {
       var ease = 1 - Math.pow(1 - k, 3);
-      var amp = (1 - ease) * H * 0.28, v = frame(), step = 3 * dpr, seg = 0, live = amp > 0.5;
+      var amp = (1 - ease) * H * 0.3, v = frame(), step = 3 * dpr, seg = 0, live = amp > 0.5;
       cx.clearRect(0, 0, W, H);
       cx.strokeStyle = getComputedStyle(root).color; cx.lineWidth = 2 * dpr; cx.lineJoin = "miter";
       cx.beginPath();

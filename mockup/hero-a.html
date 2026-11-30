@@ -26,17 +26,17 @@
 <main>
 <nav class="draft-switch" aria-label="히어로 시안 비교"><a href="index.html">지금</a><a href="hero-a.html" aria-current="page">A 잡음→신호</a><a href="hero-b.html">B 들어보기</a><a href="hero-c.html">C 큰 글자</a></nav>
 
-<!-- 히어로 A: 잡음 → 신호 -->
-<section class="hero page">
-  <div class="noise-signal" data-snr="noise-signal" data-peaks=".42,.78">
-    <canvas aria-hidden="true"></canvas>
-    <span class="noise-signal__readout caption" aria-hidden="true">S/N <b data-part="db">0</b> dB</span>
-    <div class="noise-signal__inside">
-      <p class="noise-signal__big">Signal-to-<br>Noise Ratio.</p>
-      <p class="noise-signal__sub caption">SNR Sound · Mixing &amp; Recording Studio</p>
-    </div>
+<!-- 히어로 A: 잡음 → 신호. 첫 화면을 꽉 채운다 -->
+<section class="hero hero--full page" data-snr="noise-signal" data-peaks=".42,.78">
+  <div class="hero__bar">
+    <span class="caption muted">SNR Sound · Mixing &amp; Recording Studio</span>
+    <span class="hero__readout caption" aria-hidden="true">S/N <b data-part="db">0</b> dB</span>
   </div>
-  <div class="split mt-l">
+  <div class="hero__stage">
+    <div class="noise-signal"><canvas aria-hidden="true"></canvas></div>
+    <p class="hero__big">Signal-to-<br>Noise Ratio.</p>
+  </div>
+  <div class="hero__foot">
     <div>
       <h1 class="hero__title hero__title--flush">망원동 지하 1층에서 녹음하고, 믹싱하고, 마스터링합니다.</h1>
       <p class="hero__say">신호 대 잡음비. 저희 이름입니다. 곡에 필요한 소리는 살리고, 불필요한 것은 덜어 이 비율을 높입니다. 음원 믹싱·마스터링부터 성우 녹음까지 합니다.</p>
@@ -45,21 +45,12 @@
         <a class="link" href="works.html">작업 들어보기</a>
       </div>
     </div>
-    <div class="session-log">
-      <div class="session-log__head"><span class="caption">Recent sessions</span><span>11월 24일 업데이트</span></div>
-      <ol>
-        <li><span class="session-log__date">11.24</span><span>아티스트 A <span class="session-log__song">— Title Track</span></span><span class="session-log__role">MIX · MST</span></li>
-        <li><span class="session-log__date">11.19</span><span>아티스트 B <span class="session-log__song">— Midnight</span></span><span class="session-log__role">MST</span></li>
-        <li><span class="session-log__date">11.12</span><span>아티스트 C <span class="session-log__song">— 청춘</span></span><span class="session-log__role">REC · MIX</span></li>
-        <li><span class="session-log__date">11.03</span><span>아티스트 D <span class="session-log__song">— Blue Hour</span></span><span class="session-log__role">MIX</span></li>
-        <li><span class="session-log__date">10.28</span><span>아티스트 E <span class="session-log__song">— 여름밤 EP</span></span><span class="session-log__role">MST</span></li>
-      </ol>
-    </div>
+    <a class="hero__scroll caption" href="#services">Scroll</a>
   </div>
 </section>
 
 <!-- 서비스 -->
-<section class="section page">
+<section class="section page" id="services">
   <div class="sec-head"><div class="sec-head__big">Services</div><div class="sec-head__kor">하는 일</div><p class="sec-head__desc">서비스마다 보여 드리는 방법이 다릅니다. 믹싱은 결과물로, 마스터링은 전후 비교로, 녹음은 요금과 예약으로.</p></div>
   <ol class="service-list">
     <li><a href="mixing.html"><span><span class="service-list__name">Mixing</span><span class="service-list__kor">믹싱</span></span><span class="service-list__desc">같은 장르의 작업부터 들어 보시고 정하시면 됩니다.</span><span class="service-list__price"><span class="ph">400,000</span><small>원부터 · 곡당</small></span></a></li>
