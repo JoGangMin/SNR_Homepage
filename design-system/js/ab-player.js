@@ -264,9 +264,11 @@
       var n = this.data.length;
       for (var i = 0; i < n; i++) { var x = (i / (n - 1)) * W, y = mid - this.data[i] * H * 0.45; i ? cx.lineTo(x, y) : cx.moveTo(x, y); }
     } else {
-      var pk = H * 0.32; cx.moveTo(0, mid);
-      [0.38, 0.62].forEach(function (p) { var x = W * p; cx.lineTo(x - 10, mid); cx.lineTo(x, mid - pk); cx.lineTo(x + 8, mid + pk * 0.38); cx.lineTo(x + 18, mid); });
-      cx.lineTo(W, mid);
+      // 멈춰 있을 때는 로고 신호선. data-idle="frame"이면 양끝이 꺾인 로고 테두리 전체
+      var frame = this.root.dataset.idle === "frame", base = frame ? H * 0.42 : mid, pk = H * (frame ? 0.3 : 0.32), s = frame ? H * 0.12 : 0;
+      cx.moveTo(0, frame ? H - 1 : mid); if (frame) cx.lineTo(s, base);
+      [0.38, 0.62].forEach(function (p) { var x = W * p; cx.lineTo(x - pk * 0.66, base); cx.lineTo(x - pk * 0.5, base + pk * 0.88); cx.lineTo(x, base - pk); cx.lineTo(x + pk * 0.29, base); });
+      if (frame) { cx.lineTo(W - s, base); cx.lineTo(W, H - 1); } else cx.lineTo(W, mid);
     }
     cx.stroke();
     var f = this.engine ? this.engine.pos() : 0;

@@ -113,6 +113,8 @@
 .hero { padding-top: 80px; }
 .hero__mark { width: 100%; max-width: 760px; }
 .hero__title { font-family: var(--font-korean); font-weight: 700; font-size: var(--size-h1); line-height: 1.45; margin-top: 44px; letter-spacing: -.01em; }
+.hero__title--flush { margin-top: 0; }
+.hero__title--flush.mt-s { margin-top: 16px; }
 .hero__say { margin-top: 16px; color: var(--fg-3); max-width: 34em; }
 .hero .actions { margin-top: 36px; }
 .hero .split { align-items: end; }
@@ -231,6 +233,44 @@
 .ab-player__hint { margin-left: auto; font-size: 12px; color: var(--fg-4); }
 .ab-player__foot { margin-top: 20px; font-size: 13px; color: var(--fg-3); }
 @media (max-width: 960px) { .ab-player { padding: 18px; } .ab-player__hint { display: none; } }
+
+/* 히어로용 플레이어: 테두리 없이 화면을 크게. 멈춰 있으면 로고 테두리(data-idle="frame") */
+.ab-player--hero { border: 0; padding: 0; }
+.ab-player--hero .ab-player__screen { height: clamp(220px, 24vw, 340px); border: 0; }
+.ab-player--hero .ab-player__state { top: auto; bottom: 18px; right: 6%; font-size: 15px; }
+.ab-player--hero .ab-player__progress { margin-bottom: 18px; }
+
+/* =========================================================
+   잡음 → 신호(히어로). noise-signal.js와 함께 쓴다
+   테두리 안(.noise-signal__inside)에 로고처럼 큰 글자를 둔다
+   ========================================================= */
+.noise-signal { position: relative; height: clamp(260px, 34vw, 500px); color: var(--fg); touch-action: pan-y; }
+.noise-signal canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.noise-signal__inside { position: absolute; left: 6%; right: 6%; top: 50%; bottom: 3%; display: flex; flex-direction: column; justify-content: center; }
+.noise-signal__big { font-family: var(--font-latin); font-style: italic; font-weight: 900; font-size: clamp(34px, 7vw, 104px); line-height: .9; letter-spacing: -.01em; text-transform: uppercase; }
+.noise-signal__sub { margin-top: 12px; font-size: clamp(12px, 1.1vw, 15px); letter-spacing: .2em; }
+.noise-signal__readout { position: absolute; right: 0; top: 0; color: var(--fg-3); font-size: 12px; }
+.noise-signal__readout b { color: var(--fg); font-size: 15px; display: inline-block; min-width: 2.2em; text-align: right; }
+
+/* =========================================================
+   큰 글자 메뉴(히어로): 서비스 이름을 화면 폭만큼. 줄에 올리면 뒤집힌다
+   ========================================================= */
+.word-menu { border-top: 1px solid var(--line-strong); }
+.word-menu a { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 6px 2%; border-bottom: 1px solid var(--line); text-decoration: none; }
+.word-menu a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fg); transform: skewX(calc(var(--shape-slant) * -1)) scaleX(0); transform-origin: left; transition: transform .35s var(--motion-ease); }
+.word-menu a:hover, .word-menu a:focus-visible { color: var(--bg); }
+.word-menu a:hover::before, .word-menu a:focus-visible::before { transform: skewX(calc(var(--shape-slant) * -1)) scaleX(1); }
+.word-menu__word { font-family: var(--font-latin); font-style: italic; font-weight: 900; font-size: clamp(52px, 10.5vw, 168px); line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
+.word-menu__meta { text-align: right; font-size: var(--size-row); }
+.word-menu__meta b { display: block; font-family: var(--font-korean); font-size: 18px; }
+.word-menu__meta span { color: inherit; opacity: .7; }
+@media (max-width: 960px) { .word-menu a { grid-template-columns: 1fr; gap: 0; padding: 10px 0 14px; } .word-menu__meta { text-align: left; } }
+
+/* 시안 비교용 전환 막대(공개 전 삭제) */
+.draft-switch { position: fixed; right: 12px; bottom: 68px; z-index: 99; display: flex; background: #fff; color: #000; font: 600 12px/1 var(--font-body); }
+.draft-switch a { padding: 9px 12px; text-decoration: none; }
+.draft-switch a[aria-current] { background: #000; color: #fff; }
+@media (max-width: 960px) { .draft-switch { bottom: 120px; } }
 
 /* =========================================================
    사진 모자이크(스튜디오). 6칸 고정 배치, 칸마다 크기가 다르다

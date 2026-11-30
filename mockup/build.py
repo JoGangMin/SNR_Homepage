@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).parent
 NAV = [("mixing", "믹싱"), ("mastering", "마스터링"), ("recording", "녹음"),
        ("works", "작업"), ("studio", "스튜디오"), ("contact", "견적·문의")]
 SCRIPTS = {"works": "works-data.js|../design-system/js/works-index.js", "ab": "../design-system/js/ab-player.js",
-           "brief": "../design-system/js/brief.js", "faq": "../design-system/js/faq.js"}
+           "brief": "../design-system/js/brief.js", "faq": "../design-system/js/faq.js", "noise": "../design-system/js/noise-signal.js"}
 
 layout = (ROOT / "src/layout.html").read_text(encoding="utf-8")
 for src in sorted((ROOT / "src/pages").glob("*.html")):

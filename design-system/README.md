@@ -23,6 +23,7 @@ design-system/
 │  ├─ nav.js             모바일 메뉴 열고 닫기(모든 페이지)
 │  ├─ works-index.js     작업 색인(필터, 행 펼치기, 대표 커버)
 │  ├─ ab-player.js       마스터링 전후 A/B 플레이어
+│  ├─ noise-signal.js    히어로 시안 A: 잡음이 걷히고 로고 신호선이 남는 그림
 │  ├─ brief.js           견적 계산 + 의뢰서(문의 글 만들어 보내기)
 │  └─ faq.js             #링크로 들어오면 자주 묻는 것 항목 열기
 ├─ assets/               로고. logo.svg(글자색을 따라감), logo-white.svg, logo-black.svg, 공식 PNG 2종
@@ -80,6 +81,7 @@ design-system/
 | 신호선 | `.signal` + `--strong` `--tall`, `data-peaks` `data-draw` | 섹션마다 피크 위치를 다르게 |
 | 섹션 머리 | `.sec-head` `__big` `__kor` `__desc` | |
 | 헤더·히어로 | `.site-header` `.hero` `.session-log` | 현재 페이지 메뉴에 `aria-current="page"` |
+| 히어로 시안 | `.noise-signal`(A) `.ab-player--hero` + `data-idle="frame"`(B) `.word-menu`(C) | 홈 히어로 후보. 하나를 고르면 나머지는 지웁니다 |
 | 서비스 목록 | `.service-list` `__name` `__kor` `__desc` `__price` | 홈에서 서비스 페이지로 보내는 줄 목록 |
 | 작업 | `.cover` `.cover-caption` `.works-index` `.works-index__search` | 행은 서버가 HTML로 그림(검색 노출). 검색은 제목·아티스트·`data-tags` |
 | 표·목록 | `.kv` `.kv__price` `.kv--plain` `.rate-table` `.notes` `.steps` `.gear` | |
