@@ -242,31 +242,22 @@
 
 /* =========================================================
    잡음 → 신호(히어로). noise-signal.js와 함께 쓴다
+   .logo-live: 원본 로고 글자 + 잡음이 걷히며 로고 테두리가 되는 선
    .hero--full: 첫 화면을 꽉 채우고, 스크롤하면 다음 내용이 나온다
    ========================================================= */
-.noise-signal { position: relative; color: var(--fg); }
-.noise-signal canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* 테두리 안 글자 자리. 로고처럼 글자가 테두리를 꽉 채우게, 테두리 높이는 글자가 정한다
-   (noise-signal.js가 피크 아래 위치 --sig-top, 기운 끝의 폭 --sig-side를 알려 준다) */
-/* 아래 여백 0: 로고처럼 기운 양끝이 큰 글자 아랫줄에서 끝난다 */
-.noise-signal__inside { position: relative; padding: var(--sig-top, 110px) calc(var(--sig-side, 60px) + 2.5%) 2px; text-align: center; }
-.hero__tagline { margin-top: clamp(12px, 1.6vw, 22px); text-align: center; font-size: clamp(11px, 1.5vw, 22px); letter-spacing: .2em; }
 
 .hero--full {
   display: flex; flex-direction: column; gap: 24px;
   min-height: calc(100svh - var(--shape-header-h)); padding-top: 28px; padding-bottom: 28px;
 }
+/* 살아 있는 로고: 원본 로고와 같은 비율의 상자. 글자는 SVG, 테두리는 위아래로 여유를 둔 캔버스(잡음이 잘리지 않게) */
+.logo-live { position: relative; width: min(100%, 1180px); margin-inline: auto; aspect-ratio: 312.93 / 76.55; color: var(--fg); }
+.logo-live canvas { position: absolute; left: 0; right: 0; top: -22%; height: 144%; width: 100%; }
+.logo-live__mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
 .hero__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .hero__readout { color: var(--fg-3); font-size: 12px; }
 .hero__readout b { color: var(--fg); font-size: 15px; display: inline-block; min-width: 2.2em; text-align: right; }
 .hero__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-/* 테두리 안 큰 글자: 로고 글자(SNR Sound)처럼 대소문자 섞어, 굵은 이탤릭, 넓은 자간, 한 줄로 폭을 꽉 채운다.
-   글자 크기는 noise-signal.js가 테두리 안 폭에 맞춘다(data-fit). 960px 이하에서는 두 줄 */
-.hero__big { display: inline-block; white-space: nowrap; font-family: var(--font-latin); font-style: italic; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: .07em; }
-@media (max-width: 960px) {
-  .hero__big { white-space: normal; font-size: clamp(26px, 8.4vw, 56px); line-height: 1.02; }
-  .hero__big span { display: block; }
-}
 .hero__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
 .hero__foot .hero__say { margin-top: 10px; }
 .hero__foot .actions { margin-top: 24px; }

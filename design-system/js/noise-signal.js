@@ -3,11 +3,12 @@
    컴퓨터에서 마우스를 올리면 그 근처에 잡음이 다시 일었다가 가라앉는다.
    휴대폰(터치)에서는 만지는 반응 없이 처음 한 번 걷히는 장면만 보여 준다(스크롤을 방해하지 않게).
 
-   <section data-snr="noise-signal" data-peaks=".42,.78">        ← 히어로 전체에 단다(마우스 반응 범위)
+   <section data-snr="noise-signal" data-shape="logo">           ← 히어로 전체에 단다(마우스 반응 범위)
      … <span>S/N <b data-part="db">0</b> dB</span>                  ← 숫자 표시(선택)
-     … <div class="noise-signal"><canvas></canvas>                 ← 선이 그려질 자리
-         <div class="noise-signal__inside"> … </div></div>         ← 테두리 안 글자(로고의 SNR Sound 자리)
+     … <div class="logo-live"><canvas></canvas>                    ← 선이 그려질 자리(로고 좌표 그대로)
+         <svg class="logo-live__mark" viewBox="0 0 312.93 76.55"><path d="(assets/logo-wordmark.svg의 글자)"/></svg></div>
    </section>
+   data-shape를 빼면 폭에 맞춘 일반 테두리(data-peaks로 피크 위치)를 그린다.
    움직임 줄이기를 켠 사용자에게는 처음부터 깨끗한 신호선만 보인다. */
 (function () {
   var SNR = (window.SNR = window.SNR || {});
@@ -21,26 +22,24 @@
     // 로고 테두리 모양. 원본 로고에서 잰 값:
     //  - 양끝은 같은 방향(/)으로 12도 기운다(평행사변형처럼. 사다리꼴 아님)
     //  - 피크 위치 .42, .78. 받침선에서 아래로 꺾였다가(0.88) 위로 솟고(1) 돌아온다
-    // 테두리 안쪽(글자 자리)의 위치는 CSS 변수 --sig-top, --sig-side로 알려 준다
+    // data-shape="logo": 원본 로고(assets/logo.svg, viewBox 0 0 312.93 76.55) 테두리의 중심선 좌표.
+    // 로고 파일의 윤곽선에서 잰 값이다. 선 굵기 2.05, 둥근 꺾임, 양끝 아래는 y=58.75에서 가로로 잘린다
+    var LOGO_W = 312.93, LOGO_H = 76.55, LOGO_CUT = 58.75, LOGO_LINE = 2.05;
+    var LOGO = [[1.2, 62.4], [11.3, 15.87], [121.9, 15.87], [124.95, 29.6], [130.83, 2.14], [134.75, 15.87],
+                [232.95, 15.87], [236.0, 29.6], [241.83, 2.14], [245.77, 15.87], [310.8, 15.87], [301.43, 62.4]];
+    var logoMode = root.dataset.shape === "logo", L = { k: 1, oy: 0 };
+    function logoFrame() {
+      L.k = W / LOGO_W; L.oy = (H - LOGO_H * L.k) / 2;
+      return LOGO.map(function (p) { return [p[0] * L.k, L.oy + p[1] * L.k]; });
+    }
     function frame() {
+      if (logoMode) return logoFrame();
       // 피크 높이는 폭에 맞춘다(로고: 폭의 약 4.2%). 테두리 높이는 안의 글자가 정한다
       var pk = Math.max(W * 0.045, 20 * dpr), base = pk + 4 * dpr, s = (H - 1 - base) * Math.tan(12 * Math.PI / 180);
       var v = [[0, H - 1], [s, base]];
       peaks.forEach(function (p) { var x = s + (W - s) * p; v.push([x - pk * 0.66, base], [x - pk * 0.5, base + pk * 0.88], [x, base - pk], [x + pk * 0.29, base]); });
       v.push([W, base], [W - s, H - 1]);
-      root.style.setProperty("--sig-top", Math.round((base + pk * 0.88) / dpr + 6) + "px"); // 로고처럼 꺾인 끝 바로 아래에서 글자 시작
-      root.style.setProperty("--sig-side", Math.round(s / dpr) + "px");
       return v;
-    }
-    // data-fit 글자를 테두리 안 폭에 꼭 맞춘다(넓은 화면에서 한 줄). 좁은 화면은 CSS 크기 그대로
-    var fitEl = root.querySelector("[data-fit]"), narrow = window.matchMedia("(max-width: 960px)");
-    function fit() {
-      if (!fitEl) return;
-      if (narrow.matches) { fitEl.style.fontSize = ""; return; }
-      var box = fitEl.parentNode, cs = getComputedStyle(box);
-      var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      var now = parseFloat(getComputedStyle(fitEl).fontSize), want = Math.floor(now * avail / fitEl.scrollWidth * 0.99);
-      if (Math.abs(want - now) > 1) fitEl.style.fontSize = want + "px";
     }
     function size() {
       dpr = window.devicePixelRatio || 1;
@@ -55,7 +54,11 @@
       var ease = 1 - Math.pow(1 - k, 3);
       var amp = (1 - ease) * H * 0.14, v = frame(), step = 3 * dpr, seg = 0, live = amp > 0.5;
       cx.clearRect(0, 0, W, H);
-      cx.strokeStyle = getComputedStyle(root).color; cx.lineWidth = Math.max(2 * dpr, W * 0.0042); // 로고 선 굵기(폭의 약 0.66%)보다 조금 가늘게 cx.lineJoin = "miter";
+      cx.strokeStyle = getComputedStyle(root).color; cx.lineWidth = Math.max(2 * dpr, W * 0.0042);
+      if (logoMode) { // 로고와 같은 굵기·둥근 꺾임, 양끝은 로고처럼 가로로 자른다
+        cx.lineWidth = LOGO_LINE * L.k; cx.lineJoin = "round"; cx.save();
+        cx.beginPath(); cx.rect(0, 0, W, L.oy + LOGO_CUT * L.k); cx.clip();
+      } else cx.lineJoin = "miter";
       cx.beginPath();
       // 꺾이는 점은 정확히 지나가고, 그 사이를 선의 길이를 따라 step 간격으로 흔든다.
       // 흔드는 방향은 선에 수직: 가로선은 위아래로, 기운 양끝은 옆으로 흔들린다
@@ -74,6 +77,7 @@
         arc += len;
       }
       cx.stroke();
+      if (logoMode) cx.restore();
       for (var m = 0; m < energy.length; m++) { energy[m] *= 0.93; if (energy[m] > 0.01) live = true; }
       if (db) db.textContent = Math.round(MAXDB * ease);
       if (loop && live && !reduce && start !== null) requestAnimationFrame(draw); else running = false;
@@ -88,8 +92,7 @@
 
     size();
     root.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") stir(e.clientX); });
-    if ("ResizeObserver" in window) new ResizeObserver(function () { size(); if (!running) render(performance.now(), start === null ? 0 : 1, false); fit(); }).observe(cv);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); // 웹폰트가 늦게 오면 폭이 바뀐다
+    if ("ResizeObserver" in window) new ResizeObserver(function () { size(); if (!running) render(performance.now(), start === null ? 0 : 1, false);}).observe(cv);
     var start = null;
     var go = function () { start = performance.now(); run(); };
     if ("IntersectionObserver" in window && !reduce) {
