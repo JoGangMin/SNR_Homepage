@@ -4,12 +4,15 @@
    <div data-snr="works">
      … <div class="cover" data-part="cover"></div>
        <b data-part="title"></b><span data-part="sub"></span><span data-part="roles"></span>
-     … <div class="chips"><button class="chip" data-filter="ALL" aria-pressed="true">전체</button> …</div>
-       <tr class="works-index__row" data-roles="MIX MST" data-artist="아티스트 A" data-year="2026" data-cover="cover.jpg">
+     … <input type="search" data-search placeholder="장르, 아티스트, 곡 제목">        (선택) 검색
+       <div class="chips"><button class="chip" data-filter="ALL" aria-pressed="true">전체</button> …</div>
+       <tr class="works-index__row" data-roles="MIX MST" data-artist="아티스트 A" data-year="2026" data-tags="K-Pop 댄스" data-cover="cover.jpg">
          <td class="works-index__title"><button aria-expanded="false">곡 제목</button></td> …
        </tr>
        <tr class="works-index__more"> … 펼쳤을 때 보일 내용 … </tr>
-   </div> */
+       <p data-part="empty" hidden>맞는 작업이 없을 때 보일 문장</p>
+   </div>
+   검색은 제목, 아티스트, data-tags(장르·분위기)를 함께 본다. 역할 필터와 같이 걸린다. */
 (function () {
   var SNR = (window.SNR = window.SNR || {});
   var LABEL = { MIX: "Mix", MST: "Master", REC: "Rec" };
@@ -18,7 +21,7 @@
   function placeholderCover(i) {
     var g = [20, 38, 28, 48, 16, 34, 24, 44, 30, 40][i % 10], y = 62 + (i % 3) * 6, x = 20 + ((i * 5) % 30), top = 30 + (i % 4) * 6;
     return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="커버 이미지 자리"><rect width="100" height="100" fill="hsl(0 0% ' + g / 3 + '%)"/>' +
-      '<path d="M0 ' + y + " L" + x + " " + y + " L" + (x + 4) + " " + top + " L" + (x + 8) + " " + (y + 8) + " L" + (x + 12) + " " + y + " L100 " + y +
+      '<path d="M0 ' + y + " L" + x + " " + y + " L" + (x + 2) + " " + (y + 10) + " L" + (x + 7) + " " + top + " L" + (x + 10) + " " + y + " L100 " + y +
       '" stroke="hsl(0 0% ' + (60 + g) + '%)" stroke-width=".8" fill="none"/></svg>';
   }
 
@@ -57,21 +60,35 @@
       });
     });
 
+    var search = root.querySelector("[data-search]"), empty = part("empty"), filter = "ALL";
+    var norm = function (s) { return (s || "").toLowerCase().replace(/\s+/g, ""); };
+
+    function apply() {
+      var q = norm(search && search.value), shown = 0;
+      rows.forEach(function (row) {
+        var d = row.dataset;
+        var roleOk = filter === "ALL" || (d.roles || "").split(/\s+/).indexOf(filter) > -1;
+        var hay = norm([row.querySelector(".works-index__title").textContent, d.artist, d.tags, d.year].join(" "));
+        var show = roleOk && (!q || hay.indexOf(q) > -1);
+        row.hidden = !show; if (show) shown++;
+        var more = row.nextElementSibling;
+        if (more && more.classList.contains("works-index__more")) more.hidden = !show;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }
+
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
-        var f = chip.dataset.filter;
+        filter = chip.dataset.filter;
         chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip); });
-        rows.forEach(function (row) {
-          var show = f === "ALL" || (row.dataset.roles || "").split(/\s+/).indexOf(f) > -1;
-          row.hidden = !show;
-          var more = row.nextElementSibling;
-          if (more && more.classList.contains("works-index__more")) more.hidden = !show;
-        });
+        apply();
       });
     });
+    if (search) search.addEventListener("input", apply);
 
     if (rows[0]) feature(rows[0]);
     this.feature = feature;
+    this.apply = apply;
   }
 
   SNR.Works = Works;

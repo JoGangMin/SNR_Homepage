@@ -21,7 +21,9 @@ design-system/
 ├─ js/
 │  ├─ signal.js          신호선 그리기
 │  ├─ works-index.js     작업 색인(필터, 행 펼치기, 대표 커버)
-│  └─ ab-player.js       마스터링 전후 A/B 플레이어
+│  ├─ ab-player.js       마스터링 전후 A/B 플레이어
+│  ├─ brief.js           견적 계산 + 의뢰서(문의 글 만들어 보내기)
+│  └─ faq.js             #링크로 들어오면 자주 묻는 것 항목 열기
 ├─ assets/               로고. logo.svg(글자색을 따라감), logo-white.svg, logo-black.svg, 공식 PNG 2종
 └─ index.html            부품 카탈로그
 ```
@@ -34,9 +36,11 @@ design-system/
 <script src="/design-system/js/signal.js"></script>
 <script src="/design-system/js/works-index.js"></script>   <!-- 작업 색인이 있는 페이지만 -->
 <script src="/design-system/js/ab-player.js"></script>     <!-- 플레이어가 있는 페이지만 -->
+<script src="/design-system/js/brief.js"></script>         <!-- 견적이 있는 페이지만 -->
+<script src="/design-system/js/faq.js"></script>           <!-- 자주 묻는 것이 있는 페이지만 -->
 ```
 
-스크립트는 프레임워크 없는 일반 스크립트입니다. 불러오면 `data-snr="works"`, `data-snr="ab-player"`, `.signal`을 찾아 스스로 붙습니다. 나중에 화면에 추가한 요소는 `new SNR.Works(el)`, `new SNR.ABPlayer(el)`, `SNR.signal.mount(svg)`로 붙입니다. ES 모듈이 아니어서 파일을 더블클릭해 열어도(`file://`) 동작합니다.
+스크립트는 프레임워크 없는 일반 스크립트입니다. 불러오면 `data-snr="works"`, `data-snr="ab-player"`, `data-snr="brief"`, `.signal`을 찾아 스스로 붙습니다. 나중에 화면에 추가한 요소는 `new SNR.Works(el)`, `new SNR.ABPlayer(el)`, `new SNR.Brief(el)`, `SNR.signal.mount(svg)`로 붙입니다. ES 모듈이 아니어서 파일을 더블클릭해 열어도(`file://`) 동작합니다.
 
 ## 토큰 바꾸기
 
@@ -73,9 +77,12 @@ design-system/
 | 신호선 | `.signal` + `--strong` `--tall`, `data-peaks` `data-draw` | 섹션마다 피크 위치를 다르게 |
 | 섹션 머리 | `.sec-head` `__big` `__kor` `__desc` | |
 | 헤더·히어로 | `.site-header` `.hero` `.session-log` | |
-| 작업 | `.cover` `.cover-caption` `.works-index` | 행은 서버가 HTML로 그림(검색 노출) |
+| 작업 | `.cover` `.cover-caption` `.works-index` `.works-index__search` | 행은 서버가 HTML로 그림(검색 노출). 검색은 제목·아티스트·`data-tags` |
 | 표·목록 | `.kv` `.kv__price` `.kv--plain` `.rate-table` `.notes` `.steps` `.gear` | |
 | 플레이어 | `.ab-player` | 아래 참고 |
+| 입력 | `.field` `.field__label` `.input` `.fields` `.checks` `.stepper` | 상자 없이 아래 선 하나 |
+| 견적·의뢰서 | `.brief` `__tips` `__steps` `__step` `__sum` `__total` `__send` | 아래 참고 |
+| 자주 묻는 것 | `.faq` `.faq__item`(details) `.faq__body` | JS 없이 동작 |
 | 사진·지도·인물 | `.photo-grid` `.map-embed` `.people` | 사진 칸은 6개 고정 배치 |
 | 후기 | `.quote` `.quote--small` `.quote-list` | 별점은 쓰지 않습니다 |
 | 문의·푸터 | `.contact__title` `.channels` `.site-footer` `.mobile-bar` | |
@@ -96,6 +103,16 @@ design-system/
 - 파일은 30초 안팎의 하이라이트 구간, MP3 192kbps 정도면 충분합니다. 원본 WAV를 그대로 올리지 마세요.
 - `data-before`와 `data-after`가 없으면 시안용 합성 음원으로 재생됩니다(`data-demo-bpm`, `data-demo-root`).
 - 다른 사이트에서 파일을 가져오면 그 서버가 CORS를 허용해야 합니다.
+
+## 견적과 의뢰서
+
+아임웹 전문가 찾기의 "견적 예상하기 → 의뢰서 작성 → 의뢰" 흐름을 스튜디오에 맞게 옮긴 부품입니다.
+
+- 금액표는 페이지 안의 `<script type="application/json" data-part="rates">`에 둡니다. 가격이 바뀌면 이것만 고칩니다. 실제 사이트에서는 관리자 화면 값으로 서버가 채웁니다.
+- 마스터링 `bulk`는 몇 곡 이상일 때 곡당 금액, 옵션의 `rate`는 믹싱·마스터링 합계에 붙는 비율(급행 등)입니다.
+- 보내기는 서버 없이 세 가지입니다. 카카오톡(내용을 복사한 뒤 채널 열기), 메일(본문을 채운 mailto), 복사. 문의 폼 서버가 생기면 `data-action`을 하나 더 만들어 `text()` 결과를 보내면 됩니다.
+- 다른 섹션의 버튼에 `data-brief-preset="MIX"`를 달면 그 작업이 골라진 채로 견적으로 넘어옵니다.
+- 화면에 나오는 금액은 "부터"입니다. 확정은 엔지니어가 합니다.
 
 ## 지켜야 할 규칙
 

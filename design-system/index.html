@@ -33,7 +33,7 @@
     <a class="site-header__logo" href="#"><img src="assets/logo-white.svg" alt="SNR Sound"></a>
     <nav class="sg-nav" aria-label="목차">
       <a href="#principles">원칙</a><a href="#color">색</a><a href="#type">글자</a><a href="#signal">신호선</a><a href="#controls">버튼</a>
-      <a href="#sections">섹션</a><a href="#data">표·목록</a><a href="#player">플레이어</a><a href="#media">사진·인물</a><a href="#contact">문의·푸터</a>
+      <a href="#sections">섹션</a><a href="#data">표·목록</a><a href="#player">플레이어</a><a href="#form">입력·견적</a><a href="#media">사진·인물</a><a href="#contact">문의·푸터</a>
     </nav>
   </div>
 </header>
@@ -220,6 +220,53 @@
     </div>
   </div>
 
+  <!-- 입력·견적 -->
+  <div class="sg-block" id="form">
+    <h2 class="sg-h">입력</h2>
+    <p class="sg-p">상자 대신 아래 선 하나. 칸 위에 작은 이름표를 두고, 안의 회색 글은 예시만 씁니다.</p>
+    <div class="split split--1-1">
+      <div class="fields">
+        <label class="field field--wide"><span class="field__label">레퍼런스 곡</span><input class="input" placeholder="https://youtu.be/… 또는 아티스트 – 곡 제목"></label>
+        <label class="field"><span class="field__label">이름</span><input class="input"></label>
+        <label class="field"><span class="field__label">연락처</span><input class="input" placeholder="전화나 이메일"></label>
+        <label class="field field--wide"><span class="field__label">메모</span><textarea class="input"></textarea></label>
+      </div>
+      <div class="stack-m">
+        <div><div class="stepper"><button type="button" aria-label="줄이기">−</button><input type="number" value="3" aria-label="곡 수"><button type="button" aria-label="늘리기">+</button></div><span class="stepper__unit">곡</span></div>
+        <div class="checks"><label><input type="checkbox" checked> 보컬 튠</label><label><input type="checkbox"> MR·Inst. 버전</label><label><input type="checkbox"> 급행 <small>(3일 안에)</small></label></div>
+      </div>
+    </div>
+    <pre class="sg-code">&lt;label class="field"&gt;&lt;span class="field__label"&gt;이름&lt;/span&gt;&lt;input class="input" name="name"&gt;&lt;/label&gt;
+&lt;div class="fields"&gt; … &lt;/div&gt;                          2단 배치. .field--wide는 한 줄 전체
+&lt;div class="stepper"&gt;&lt;button&gt;−&lt;/button&gt;&lt;input type="number"&gt;&lt;button&gt;+&lt;/button&gt;&lt;/div&gt;
+&lt;div class="checks"&gt;&lt;label&gt;&lt;input type="checkbox"&gt; 보컬 튠&lt;/label&gt; …&lt;/div&gt;</pre>
+
+    <h2 class="sg-h mt-l">견적과 의뢰서 <span class="muted small">brief.js</span></h2>
+    <p class="sg-p">고르는 대로 금액이 바로 나오고, 고른 내용을 문의 글로 만들어 카카오톡·메일·복사로 넘깁니다. 서버가 없어도 동작합니다. 실제 화면은 mockup/index.html의 Estimate 섹션에서 보세요.</p>
+    <pre class="sg-code">&lt;form class="brief split" data-snr="brief"&gt;
+  &lt;script type="application/json" data-part="rates"&gt;
+    {"services":{"MIX":{"label":"믹싱","unit":"곡","price":400000},
+                 "MST":{"label":"마스터링","unit":"곡","price":100000,"bulk":{"min":4,"price":80000}},
+                 "REC":{"label":"녹음","unit":"프로","price":200000}},
+     "options":{"tune":{"label":"보컬 튠","price":100000},"rush":{"label":"급행","rate":0.3}}}
+  &lt;/script&gt;
+  &lt;ol class="brief__steps"&gt;&lt;li class="brief__step"&gt; … data-service, data-part="songs", data-option, name="ref" … &lt;/li&gt;&lt;/ol&gt;
+  &lt;aside class="brief__sum"&gt;&lt;dl class="kv" data-part="lines"&gt;&lt;/dl&gt;&lt;b data-part="total"&gt;&lt;/b&gt;
+    &lt;a class="btn btn--kakao" data-action="kakao" href="채널 주소"&gt; &lt;a data-action="mail" data-mail="주소"&gt; &lt;button data-action="copy"&gt;
+    &lt;p data-part="status" aria-live="polite"&gt;&lt;/p&gt;&lt;/aside&gt;
+&lt;/form&gt;
+&lt;a href="#estimate" data-brief-preset="MIX"&gt;믹싱 견적 내기&lt;/a&gt;      다른 섹션에서 작업을 골라 둔 채로 넘김</pre>
+
+    <h2 class="sg-h mt-l">자주 묻는 것 <span class="muted small">faq.js(선택)</span></h2>
+    <p class="sg-p">details를 써서 JS 없이도 열립니다. faq.js를 넣으면 다른 곳의 #링크로 왔을 때 그 항목이 열립니다.</p>
+    <div class="faq">
+      <details class="faq__item" id="sg-faq-1" open><summary>믹싱 파일은 어떻게 보내나요</summary><div class="faq__body"><ul><li>트랙마다 따로 뽑은 WAV로, 모두 0초에서 시작하게.</li><li>Google 드라이브, WeTransfer 링크면 됩니다.</li></ul></div></details>
+      <details class="faq__item"><summary>수정과 환불은 어떻게 되나요</summary><div class="faq__body"><p>믹싱은 2회까지 수정이 포함됩니다.</p></div></details>
+    </div>
+    <pre class="sg-code">&lt;div class="faq"&gt;&lt;details class="faq__item" id="faq-files"&gt;&lt;summary&gt;질문&lt;/summary&gt;&lt;div class="faq__body"&gt;답&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;
+&lt;nav class="brief__tips"&gt;&lt;span class="caption"&gt;처음이라면&lt;/span&gt;&lt;a class="chip" href="#faq-files"&gt;파일 보내는 법&lt;/a&gt; …&lt;/nav&gt;</pre>
+  </div>
+
   <!-- 문의·푸터 -->
   <div class="sg-block" id="contact">
     <h2 class="sg-h">문의 창구</h2>
@@ -255,5 +302,6 @@
 <script src="js/signal.js"></script>
 <script src="js/works-index.js"></script>
 <script src="js/ab-player.js"></script>
+<script src="js/faq.js"></script>
 </body>
 </html>
