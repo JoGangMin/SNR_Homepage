@@ -1,6 +1,7 @@
 /* 잡음 → 신호: 이름(Signal-to-Noise Ratio)을 그대로 보여 주는 히어로 그림.
    처음에는 잡음이 섞인 선이 흔들리다가, 잡음이 걷히면서 로고 테두리 모양의 신호선만 남는다.
-   마우스(손가락)를 올리면 그 근처에 잡음이 다시 일었다가 가라앉는다.
+   컴퓨터에서 마우스를 올리면 그 근처에 잡음이 다시 일었다가 가라앉는다.
+   휴대폰(터치)에서는 만지는 반응 없이 처음 한 번 걷히는 장면만 보여 준다(스크롤을 방해하지 않게).
 
    <div class="noise-signal" data-snr="noise-signal" data-peaks=".42,.78">
      <canvas></canvas>
@@ -65,7 +66,7 @@
     }
 
     size();
-    root.addEventListener("pointermove", function (e) { stir(e.clientX); });
+    root.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") stir(e.clientX); });
     if ("ResizeObserver" in window) new ResizeObserver(function () { size(); if (!running) render(performance.now(), start === null ? 0 : 1, false); }).observe(cv);
     var start = null;
     var go = function () { start = performance.now(); run(); };
