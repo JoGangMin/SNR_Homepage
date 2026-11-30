@@ -5,7 +5,7 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 NAV = [("mixing", "믹싱"), ("mastering", "마스터링"), ("recording", "녹음"),
-       ("works", "작업"), ("studio", "스튜디오"), ("contact", "견적·문의")]
+       ("works", "작업"), ("studio", "스튜디오"), ("faq", "자주 묻는 질문"), ("contact", "견적·문의")]
 SCRIPTS = {"works": "works-data.js|../design-system/js/works-index.js", "ab": "../design-system/js/ab-player.js",
            "brief": "../design-system/js/brief.js", "faq": "../design-system/js/faq.js", "noise": "../design-system/js/noise-signal.js"}
 
@@ -15,7 +15,7 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
     meta = dict(re.findall(r"^(\w+):\s*(.+)$", re.match(r"<!--(.*?)-->", text, re.S).group(1), re.M))
     body = re.sub(r"^<!--.*?-->\s*", "", text, flags=re.S).rstrip()
     key = src.stem
-    nav = "".join('<a href="%s.html"%s>%s</a>' % (k, ' aria-current="page"' if k == key or (k == "contact" and key == "faq") else "", label) for k, label in NAV)
+    nav = "".join('<a href="%s.html"%s>%s</a>' % (k, ' aria-current="page"' if k == key else "", label) for k, label in NAV)
     files = ["../design-system/js/signal.js", "../design-system/js/nav.js"]
     for s in meta.get("scripts", "").split():
         files += SCRIPTS[s].split("|")
