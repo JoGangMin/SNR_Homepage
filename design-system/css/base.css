@@ -36,7 +36,17 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--fg); }
 }
 
 /* ---------- 레이아웃 ---------- */
-.page { max-width: var(--space-page-max); margin: 0 auto; padding: 0 var(--space-gutter); }
+/* 아이폰을 가로로 눕혔을 때 노치·둥근 모서리에 내용이 들어가지 않게 양옆 안전 여백을 챙긴다(viewport-fit=cover와 함께) */
+:root {
+  --safe-l: max(var(--space-gutter), env(safe-area-inset-left));
+  --safe-r: max(var(--space-gutter), env(safe-area-inset-right));
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --mobile-bar-h: 52px;
+  --mobile-bar-gap: 12px;
+  /* 휴대폰에서 하단 바가 차지하는 높이(홈 바 영역 포함). 화면 꽉 채우기 계산과 페이지 아래 여백에 쓴다 */
+  --mobile-bar-space: calc(var(--mobile-bar-h) + var(--mobile-bar-gap) * 2 + var(--safe-b));
+}
+.page { max-width: var(--space-page-max); margin: 0 auto; padding: 0 var(--safe-r) 0 var(--safe-l); }
 .section { padding-block: var(--space-section-top) var(--space-section-bottom); }
 /* 페이지 머리(.page-intro) 바로 다음 섹션: 위 여백을 겹치지 않게 */
 .section--flush { padding-top: 0 !important; }
