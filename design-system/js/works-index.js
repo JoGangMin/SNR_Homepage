@@ -86,7 +86,11 @@
     });
     if (search) search.addEventListener("input", apply);
 
-    if (rows[0]) feature(rows[0]);
+    // 주소의 ?role=MIX 로 들어오면 그 역할을 골라 둔다(다른 페이지의 "믹싱 작업 전체" 링크)
+    var want = (location.search.match(/[?&]role=([A-Z]+)/) || [])[1];
+    if (want) chips.forEach(function (c) { if (c.dataset.filter === want) c.click(); });
+
+    if (rows[0]) feature(rows.filter(function (r) { return !r.hidden; })[0] || rows[0]);
     this.feature = feature;
     this.apply = apply;
   }

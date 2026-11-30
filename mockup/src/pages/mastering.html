@@ -1,0 +1,87 @@
+<!--
+title: 마스터링 — SNR Sound
+description: 마스터링 전후를 같은 음량으로 비교해 들어 보세요. 곡당 요금, EP·앨범 할인.
+scripts: works ab faq
+-->
+<section class="page page-intro">
+  <div class="sec-head"><div class="sec-head__big">Mastering</div><div class="sec-head__kor">마스터링</div></div>
+  <p class="lede">재생하면서 전과 후를 바꿔 들어 보세요. 같은 위치에서 이어지고, 기본은 같은 음량입니다.</p>
+</section>
+
+<section class="section section--flush page" id="compare">
+  <div class="ab-player" data-snr="ab-player">
+    <div class="ab-player__top">
+      <div class="tabs" data-part="tracks" role="group" aria-label="곡 선택">
+        <button data-demo-bpm="118" data-demo-root="45" data-meta="K-Pop · 118 BPM">Title Track</button>
+        <button data-demo-bpm="88" data-demo-root="41" data-meta="R&amp;B · 88 BPM">Midnight</button>
+        <button data-demo-bpm="104" data-demo-root="48" data-meta="Indie Pop · 104 BPM">여름밤</button>
+      </div>
+      <span class="ab-player__meta" data-part="meta"></span>
+    </div>
+    <div class="ab-player__screen" data-part="screen"><canvas></canvas><span class="ab-player__state caption" data-part="state">Before</span></div>
+    <div class="ab-player__progress"><i data-part="progress"></i></div>
+    <div class="ab-player__ctrl">
+      <button class="btn btn--primary ab-player__play" data-part="play">재생</button>
+      <div class="toggle" role="group" aria-label="전후 선택"><button data-ab="before" aria-pressed="true">BEFORE</button><button data-ab="after" aria-pressed="false">AFTER</button></div>
+      <label><input type="checkbox" data-part="match" checked> 음량 맞춰서 듣기</label>
+      <span class="ab-player__hint">B 키로 전환</span>
+    </div>
+    <p class="ab-player__foot">음량을 맞추지 않으면 큰 쪽이 그냥 더 좋게 들립니다. 그래서 기본값은 같은 음량입니다. (시안용 합성 음원. 실제 작업물로 바뀝니다.)</p>
+  </div>
+  <div class="split split--1-1 mt-l">
+    <dl class="kv">
+      <div class="kv__price"><dt>곡당</dt><dd><span class="ph">100,000</span><small>원부터</small></dd></div>
+      <div><dt>EP·앨범</dt><dd>4곡 이상 곡당 <span class="ph">8</span>만 원</dd></div>
+      <div><dt>수정</dt><dd><span class="ph">1</span>회 포함</dd></div>
+      <div><dt>기간</dt><dd><span class="ph">3–5</span>일</dd></div>
+    </dl>
+    <div>
+      <p class="soft">AI 마스터링이 더 싸고 빠릅니다. 저희는 곡을 먼저 듣고 어떤 방향이 좋을지 이야기한 다음 작업합니다. 결과가 마음에 들지 않으면 왜 그렇게 했는지 설명하고 다시 맞춥니다.</p>
+      <div class="actions mt-m"><a class="btn btn--primary" href="contact.html?service=MST">마스터링 견적 내기</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="page"><svg class="signal" data-peaks=".42" data-draw aria-hidden="true"><path/></svg></div>
+
+<section class="section page">
+  <div class="sec-head"><div class="sec-head__big">Credits</div><div class="sec-head__kor">마스터링한 곡</div></div>
+  <div class="split split--5-7" data-snr="works">
+    <div>
+      <div class="cover" data-part="cover"></div>
+      <div class="cover-caption"><div><b data-part="title"></b><span data-part="sub"></span></div><span class="caption" data-part="roles"></span></div>
+    </div>
+    <div class="works-index">
+      <table>
+        <thead><tr><th>곡</th><th>아티스트</th><th>맡은 일</th><th class="works-index__year">연도</th></tr></thead>
+        <tbody data-works data-role="MST"></tbody>
+      </table>
+      <p class="mt-m small"><a class="link" href="works.html?role=MST">마스터링 작업 전체 보기</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section page">
+  <div class="split split--5-7">
+    <div><h3 class="faq__title">마스터링 전에 읽어 주세요</h3><p class="faq__lead"><a class="link" href="faq.html">자주 묻는 질문 전체</a></p></div>
+    <div class="faq">
+      <details class="faq__item" id="faq-mst-file"><summary>믹스 파일은 어떻게 보내나요</summary><div class="faq__body"><ul>
+        <li>마스터 버스에 건 리미터와 컴프레서는 빼고 보내 주세요.</li>
+        <li>가장 큰 부분이 <span class="ph">-6</span>dBFS 정도 남도록 여유를 두면 좋습니다.</li>
+        <li>작업하던 샘플레이트 그대로, 24bit 이상 WAV로 보내 주세요.</li></ul></div></details>
+      <details class="faq__item" id="faq-refund"><summary>수정과 환불은 어떻게 되나요</summary><div class="faq__body"><ul>
+        <li>믹싱은 <span class="ph">2</span>회, 마스터링은 <span class="ph">1</span>회까지 수정이 포함됩니다.</li>
+        <li>녹음 취소는 하루 전까지 무료입니다. 당일 취소는 <span class="ph">50</span>%를 받습니다.</li>
+        <li>작업을 시작하기 전에는 전액 환불됩니다. <a class="link" href="#">규정 전체</a></li></ul></div></details>
+    </div>
+  </div>
+</section>
+
+<div class="page"><svg class="signal signal--strong" data-peaks=".7" data-draw aria-hidden="true"><path/></svg></div>
+
+<section class="section page">
+  <div class="cta">
+    <div><h2 class="cta__title">발매 날짜가 정해졌나요?</h2><p class="cta__desc">EP·앨범은 4곡부터 곡당 금액이 내려갑니다.</p></div>
+    <div class="actions"><a class="btn btn--primary" href="contact.html?service=MST">마스터링 견적 내기</a><a class="link" href="mixing.html">믹싱부터 맡기기</a></div>
+  </div>
+</section>

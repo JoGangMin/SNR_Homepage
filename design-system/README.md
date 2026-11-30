@@ -20,6 +20,7 @@ design-system/
 │  └─ components.css     버튼, 신호선, 섹션 머리, 표, 플레이어 …
 ├─ js/
 │  ├─ signal.js          신호선 그리기
+│  ├─ nav.js             모바일 메뉴 열고 닫기(모든 페이지)
 │  ├─ works-index.js     작업 색인(필터, 행 펼치기, 대표 커버)
 │  ├─ ab-player.js       마스터링 전후 A/B 플레이어
 │  ├─ brief.js           견적 계산 + 의뢰서(문의 글 만들어 보내기)
@@ -34,6 +35,7 @@ design-system/
 <link rel="stylesheet" href="/design-system/snr.css">
 …
 <script src="/design-system/js/signal.js"></script>
+<script src="/design-system/js/nav.js"></script>
 <script src="/design-system/js/works-index.js"></script>   <!-- 작업 색인이 있는 페이지만 -->
 <script src="/design-system/js/ab-player.js"></script>     <!-- 플레이어가 있는 페이지만 -->
 <script src="/design-system/js/brief.js"></script>         <!-- 견적이 있는 페이지만 -->
@@ -69,14 +71,16 @@ design-system/
 
 | 분류 | 클래스 | 메모 |
 |---|---|---|
-| 레이아웃 | `.page` `.section` `.split` `.split--5-7` `.split--1-1` | 2단은 섹션마다 비율을 바꿔 씁니다 |
+| 레이아웃 | `.page` `.section` `.section--flush` `.split` `.split--5-7` `.split--1-1` `.mt-s/m/l/xl` | 2단은 섹션마다 비율을 바꿔 씁니다. 인라인 style은 쓰지 않습니다 |
+| 페이지 머리·끝 | `.page-intro` `.cta` `.cta__title` `.cta__desc` | 하위 페이지 맨 위, 모든 페이지 맨 끝 |
 | 글자 | `.caption` `.t-latin` `.t-korean` `.lede` `.muted` `.soft` `.small` | 라틴 이탤릭은 한글에 쓰지 않습니다 |
 | 링크·자리 | `.link` `.ph` | `.ph`(점선)는 공개 전에 하나도 남으면 안 됩니다 |
 | 버튼 | `.btn` + `--primary` `--outline` `--naver` `--kakao` `--sm`, `.actions` | 1차 버튼은 화면에 하나 |
 | 선택 | `.chips` `.chip` / `.toggle` / `.tabs` | 상태는 `aria-pressed` |
 | 신호선 | `.signal` + `--strong` `--tall`, `data-peaks` `data-draw` | 섹션마다 피크 위치를 다르게 |
 | 섹션 머리 | `.sec-head` `__big` `__kor` `__desc` | |
-| 헤더·히어로 | `.site-header` `.hero` `.session-log` | |
+| 헤더·히어로 | `.site-header` `.hero` `.session-log` | 현재 페이지 메뉴에 `aria-current="page"` |
+| 서비스 목록 | `.service-list` `__name` `__kor` `__desc` `__price` | 홈에서 서비스 페이지로 보내는 줄 목록 |
 | 작업 | `.cover` `.cover-caption` `.works-index` `.works-index__search` | 행은 서버가 HTML로 그림(검색 노출). 검색은 제목·아티스트·`data-tags` |
 | 표·목록 | `.kv` `.kv__price` `.kv--plain` `.rate-table` `.notes` `.steps` `.gear` | |
 | 플레이어 | `.ab-player` | 아래 참고 |
@@ -111,7 +115,8 @@ design-system/
 - 금액표는 페이지 안의 `<script type="application/json" data-part="rates">`에 둡니다. 가격이 바뀌면 이것만 고칩니다. 실제 사이트에서는 관리자 화면 값으로 서버가 채웁니다.
 - 마스터링 `bulk`는 몇 곡 이상일 때 곡당 금액, 옵션의 `rate`는 믹싱·마스터링 합계에 붙는 비율(급행 등)입니다.
 - 보내기는 서버 없이 세 가지입니다. 카카오톡(내용을 복사한 뒤 채널 열기), 메일(본문을 채운 mailto), 복사. 문의 폼 서버가 생기면 `data-action`을 하나 더 만들어 `text()` 결과를 보내면 됩니다.
-- 다른 섹션의 버튼에 `data-brief-preset="MIX"`를 달면 그 작업이 골라진 채로 견적으로 넘어옵니다.
+- 다른 페이지에서는 `contact.html?service=MIX`(여럿이면 `MIX,MST`)로 보내면 그 작업이 골라진 채로 열립니다. 같은 페이지 안이면 `data-brief-preset="MIX"`.
+- 작업 색인도 `works.html?role=MIX`로 들어오면 그 역할이 골라져 있습니다.
 - 화면에 나오는 금액은 "부터"입니다. 확정은 엔지니어가 합니다.
 
 ## 지켜야 할 규칙

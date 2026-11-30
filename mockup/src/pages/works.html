@@ -1,0 +1,39 @@
+<!--
+title: 작업 — SNR Sound
+description: SNR Sound가 믹싱, 마스터링, 녹음한 곡 목록. 장르와 아티스트로 찾을 수 있습니다.
+scripts: works
+-->
+<section class="page page-intro">
+  <div class="sec-head"><div class="sec-head__big">Works</div><div class="sec-head__kor">작업</div></div>
+  <p class="lede">맡은 일과 장르로 찾아 보세요. 제목을 누르면 엔지니어와 들을 수 있는 곳이 나옵니다.</p>
+</section>
+
+<section class="section section--flush page">
+  <div class="split split--5-7" data-snr="works">
+    <div>
+      <div class="cover" data-part="cover"></div>
+      <div class="cover-caption"><div><b data-part="title"></b><span data-part="sub"></span></div><span class="caption" data-part="roles"></span></div>
+    </div>
+    <div class="works-index">
+      <label class="field works-index__search"><span class="sr-only">작업 검색</span><input class="input" type="search" data-search placeholder="장르, 아티스트, 곡 제목으로 찾기 (예: 발라드, R&amp;B)"></label>
+      <div class="chips" role="group" aria-label="역할로 거르기">
+        <button class="chip" aria-pressed="true" data-filter="ALL">전체</button><button class="chip" aria-pressed="false" data-filter="MIX">믹싱</button>
+        <button class="chip" aria-pressed="false" data-filter="MST">마스터링</button><button class="chip" aria-pressed="false" data-filter="REC">녹음</button>
+      </div>
+      <table>
+        <thead><tr><th>곡</th><th>아티스트</th><th>맡은 일</th><th class="works-index__year">연도</th></tr></thead>
+        <tbody data-works></tbody>
+      </table>
+      <p class="works-index__empty" data-part="empty" hidden>맞는 작업이 없습니다. <a class="link" href="contact.html">견적서</a>에 레퍼런스 곡을 적어 주시면 비슷한 작업을 골라 들려 드립니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="page"><svg class="signal signal--strong" data-peaks=".3,.52" data-draw aria-hidden="true"><path/></svg></div>
+
+<section class="section page">
+  <div class="cta">
+    <div><h2 class="cta__title">비슷한 곡이 있었나요?</h2><p class="cta__desc">그 곡을 레퍼런스로 적어 주시면 방향을 맞추기 쉽습니다.</p></div>
+    <div class="actions"><a class="btn btn--primary" href="contact.html">견적 내기</a></div>
+  </div>
+</section>

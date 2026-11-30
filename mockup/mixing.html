@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>믹싱 — SNR Sound</title>
+<meta name="description" content="곡당 믹싱 요금과 조건, 믹싱 작업 목록, 파일 준비하는 법.">
+<!-- 이 파일은 mockup/build.py가 만든다. 고칠 때는 mockup/src/를 고치고 다시 만든다 -->
+<link rel="stylesheet" href="../design-system/snr.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="page site-header__bar">
+    <a class="site-header__logo" href="index.html" aria-label="SNR Sound 홈"><img src="../design-system/assets/logo-white.svg" alt="SNR Sound"></a>
+    <nav class="site-header__nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="mixing.html" aria-current="page">믹싱</a><a href="mastering.html">마스터링</a><a href="recording.html">녹음</a><a href="works.html">작업</a><a href="studio.html">스튜디오</a><a href="contact.html">견적·문의</a>
+    </nav>
+    <span class="site-header__lang"><a href="#" aria-current="true">KO</a> / <a href="#" lang="en">EN</a></span>
+    <a class="btn btn--primary btn--sm" href="contact.html">견적 내기</a>
+    <button class="site-header__menu">메뉴</button>
+  </div>
+</header>
+
+<main>
+<section class="page page-intro">
+  <div class="sec-head"><div class="sec-head__big">Mixing</div><div class="sec-head__kor">믹싱</div></div>
+  <p class="lede">믹싱은 설명보다 결과로 판단하시는 게 맞습니다. 아래 목록에서 같은 장르의 곡을 먼저 들어 보시고, 비슷한 방향이면 연락 주세요.</p>
+</section>
+
+<section class="section page">
+  <div class="split split--5-7" data-snr="works">
+    <div>
+      <div class="cover" data-part="cover"></div>
+      <div class="cover-caption"><div><b data-part="title"></b><span data-part="sub"></span></div><span class="caption" data-part="roles"></span></div>
+    </div>
+    <div class="works-index">
+      <table>
+        <thead><tr><th>곡</th><th>아티스트</th><th>맡은 일</th><th class="works-index__year">연도</th></tr></thead>
+        <tbody data-works data-role="MIX"></tbody>
+      </table>
+      <p class="mt-m small"><a class="link" href="works.html?role=MIX">믹싱 작업 전체 보기</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="page"><svg class="signal" data-peaks=".42" data-draw aria-hidden="true"><path/></svg></div>
+
+<section class="section page" id="price">
+  <div class="split split--1-1">
+    <div>
+      <h2 class="t-h2">요금과 조건</h2>
+      <p class="soft mt-m">트랙이 많거나 곡이 길면 금액이 조금 달라집니다. 견적에서 곡 수를 고르면 바로 계산됩니다.</p>
+      <div class="actions mt-m"><a class="btn btn--primary" href="contact.html?service=MIX">믹싱 견적 내기</a></div>
+    </div>
+    <dl class="kv">
+      <div class="kv__price"><dt>곡당</dt><dd><span class="ph">400,000</span><small>원부터</small></dd></div>
+      <div><dt>기준</dt><dd>트랙 <span class="ph">24</span>개, 곡 길이 <span class="ph">5</span>분 이하</dd></div>
+      <div><dt>수정</dt><dd><span class="ph">2</span>회 포함, 이후 회당 <span class="ph">5</span>만 원</dd></div>
+      <div><dt>기간</dt><dd>파일 받은 날부터 <span class="ph">7</span>일</dd></div>
+      <div><dt>추가</dt><dd>보컬 튠, MR·Inst. 버전, 급행(<span class="ph">3</span>일)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section page">
+  <div class="sec-head"><div class="sec-head__big">Process</div><div class="sec-head__kor">믹싱 진행</div></div>
+  <ol class="steps">
+    <li><b>문의</b><span>곡 수, 트랙 수, 레퍼런스 곡을 알려 주세요.</span></li>
+    <li><b>파일 전달</b><span>스템 보내는 방법과 링크를 드립니다. 아래 "파일 보내는 법"을 먼저 봐 주세요.</span></li>
+    <li><b>1차 믹스</b><span>파일 받은 날부터 <span class="ph">7</span>일 안에 들려 드립니다.</span></li>
+    <li><b>수정</b><span><span class="ph">2</span>회까지 포함입니다. 고칠 부분을 시간과 함께 적어 주시면 정확합니다.</span></li>
+    <li><b>납품</b><span>최종 WAV와 필요한 버전(MR, Inst.)을 보내 드립니다.</span></li>
+  </ol>
+  <div class="split split--5-7 mt-l">
+    <div><h3 class="faq__title">믹싱 전에 읽어 주세요</h3><p class="faq__lead"><a class="link" href="faq.html">자주 묻는 질문 전체</a></p></div>
+    <div class="faq">
+      <details class="faq__item" id="faq-files"><summary>믹싱 파일은 어떻게 보내나요</summary><div class="faq__body"><ul>
+        <li>트랙마다 따로 뽑은 WAV(스템)로 보내 주세요. 모두 같은 지점(0초)에서 시작해야 합니다.</li>
+        <li>샘플레이트와 비트는 작업하던 그대로 두세요. 보통 48kHz, 24bit입니다.</li>
+        <li>보컬에 걸어 둔 효과는 빼고, 꼭 살리고 싶은 효과는 따로 한 트랙 더 뽑아 주세요.</li>
+        <li>파일 이름에 악기 이름을 적어 주시면 빨라집니다. (예: 01_Kick, 12_LeadVox)</li>
+        <li>Google 드라이브, WeTransfer 링크면 됩니다.</li></ul></div></details>
+      <details class="faq__item" id="faq-ref"><summary>레퍼런스는 어떻게 고르나요</summary><div class="faq__body">
+        <p>"이 곡처럼 들렸으면" 하는 곡 한두 개면 충분합니다. 여러 곡이면 각각 어떤 점이 좋은지 한 줄씩 적어 주세요. 보컬 크기, 저음 양, 전체 밝기처럼요.</p>
+        <p>방향이 서로 다른 곡을 함께 주시면 어느 쪽을 원하시는지 먼저 여쭤봅니다.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<div class="page"><svg class="signal signal--strong" data-peaks=".6" data-draw aria-hidden="true"><path/></svg></div>
+
+<section class="section page">
+  <div class="cta">
+    <div><h2 class="cta__title">믹싱할 곡이 있으세요?</h2><p class="cta__desc">곡 수만 고르면 금액이 나옵니다.</p></div>
+    <div class="actions"><a class="btn btn--primary" href="contact.html?service=MIX">믹싱 견적 내기</a><a class="link" href="mastering.html">마스터링도 함께</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <div class="site-footer__cols">
+      <div><img class="site-footer__logo" src="../design-system/assets/logo-white.svg" alt="SNR Sound">서울 마포구 망원로 70, 지하 1층 · 매일 9시–21시<br><a href="tel:050713408397">0507-1340-8397</a></div>
+      <div><b>서비스</b><a href="mixing.html">믹싱</a><a href="mastering.html">마스터링</a><a href="recording.html">녹음</a><a href="contact.html">견적·문의</a><a href="faq.html">자주 묻는 질문</a></div>
+      <div><b>채널</b><a href="#">카카오톡 채널</a><a href="https://map.naver.com/p/entry/place/1582303881">네이버 플레이스</a><a href="https://www.instagram.com/snr_sound/">Instagram</a><a href="studio.html#location">오시는 길</a></div>
+    </div>
+    <p class="site-footer__biz">상호 SNR Sound · 대표 <span class="ph">　　</span> · 사업자등록번호 <span class="ph">　　</span><br><a href="#">개인정보처리방침</a> · <a href="#">이용약관과 환불 규정</a></p>
+  </div>
+</footer>
+
+<div class="mobile-bar"><a href="contact.html">견적 내기</a><a href="recording.html#book">녹음 예약</a></div>
+<div class="draft-tag">디자인 시안 v3 · 점선 표시는 실제 정보가 아닌 자리 표시</div>
+
+<script src="../design-system/js/signal.js"></script>
+<script src="../design-system/js/nav.js"></script>
+<script src="works-data.js"></script>
+<script src="../design-system/js/works-index.js"></script>
+<script src="../design-system/js/faq.js"></script>
+</body>
+</html>

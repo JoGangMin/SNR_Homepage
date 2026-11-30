@@ -30,6 +30,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--fg); }
 /* ---------- 레이아웃 ---------- */
 .page { max-width: var(--space-page-max); margin: 0 auto; padding: 0 var(--space-gutter); }
 .section { padding-block: var(--space-section-top) var(--space-section-bottom); }
+/* 페이지 머리(.page-intro) 바로 다음 섹션: 위 여백을 겹치지 않게 */
+.section--flush { padding-top: 0 !important; }
 
 /* 비대칭 2단. 같은 비율을 연달아 쓰지 않는다(섹션마다 리듬이 달라야 함) */
 .split { display: grid; gap: var(--space-col-gap); grid-template-columns: 7fr 5fr; }
@@ -40,8 +42,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--fg); }
 
 .stack-s > * + * { margin-top: 16px; }
 .stack-m > * + * { margin-top: 32px; }
+.mt-s { margin-top: 16px; }
 .mt-m { margin-top: 32px; }
 .mt-l { margin-top: 48px; }
+.mt-xl { margin-top: 88px; }
 
 @media (max-width: 960px) {
   .section { padding-block: var(--space-section-top-m) var(--space-section-bottom-m); }
@@ -54,6 +58,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--fg); }
 /* 작은 라벨: 로고의 MIXING & RECORDING STUDIO 처럼 넓은 자간 대문자 */
 .caption { font-family: var(--font-latin); font-style: italic; font-weight: 700; font-size: var(--size-caption); letter-spacing: .16em; text-transform: uppercase; }
 .t-korean { font-family: var(--font-korean); font-weight: 700; letter-spacing: -.01em; }
+.t-h2 { font-family: var(--font-korean); font-weight: 700; font-size: var(--size-h2); line-height: 1.35; }
 .lede { font-family: var(--font-korean); font-weight: 500; font-size: var(--size-lede); line-height: 1.6; }
 .muted { color: var(--fg-3); }
 .soft { color: var(--fg-2); }

@@ -121,6 +121,9 @@
       render();
     };
     this.quote = quote; this.text = text;
+    // 주소의 ?service=MIX,MST 로 들어오면 그 작업을 골라 둔다(서비스 페이지의 "견적 내기" 버튼)
+    var want = (location.search.match(/[?&]service=([A-Z,]+)/) || [])[1];
+    if (want) want.split(",").forEach(this.preset);
     render();
   }
 
