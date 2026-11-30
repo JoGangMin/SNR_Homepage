@@ -19,7 +19,7 @@
   --size-h1: clamp(22px, 2.4vw, 30px);
   --size-h2: clamp(28px, 3.6vw, 46px); /* 문의 섹션 같은 큰 한글 제목 */
   --size-quote: clamp(20px, 2.2vw, 27px);
-  --size-lede: 22px;
+  --size-lede: clamp(18px, 1vw + 12px, 22px); /* 소개 문단. 좁은 화면에서 한 줄 글자 수를 지키려고 줄인다 */
   --size-title: 20px; /* 섹션 한글 제목 */
   --size-price: 30px;
   --size-price-xl: 38px;
