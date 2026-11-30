@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNR Sound 디자인 시스템</title>
+<link rel="stylesheet" href="snr.css">
+<style>
+/* 이 페이지(카탈로그) 전용. 사이트에는 쓰지 않는다 */
+.sg-nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--fg-3); }
+.sg-nav a { text-decoration: none; } .sg-nav a:hover { color: var(--fg); }
+.sg-h { font-family: var(--font-korean); font-weight: 700; font-size: 26px; margin-bottom: 8px; }
+.sg-p { color: var(--fg-3); max-width: 40em; margin-bottom: 28px; }
+.sg-demo { border: 1px dashed var(--line); padding: 32px; }
+.sg-code { margin-top: 16px; background: var(--surface); padding: 16px 20px; font: 13px/1.6 ui-monospace, Menlo, monospace; color: var(--fg-2); overflow-x: auto; white-space: pre; }
+.sg-block + .sg-block { margin-top: 88px; }
+.sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sg-sw { border: 1px solid var(--line); }
+.sg-sw i { display: block; height: 64px; }
+.sg-sw div { padding: 8px 10px; font-size: 12px; }
+.sg-sw code { color: var(--fg-3); }
+.sg-type > div { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sg-type code { font-size: 12px; color: var(--fg-3); }
+.sg-rules li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.sg-rules b { display: inline-block; min-width: 3.5em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="page site-header__bar">
+    <a class="site-header__logo" href="#"><img src="assets/logo-white.svg" alt="SNR Sound"></a>
+    <nav class="sg-nav" aria-label="목차">
+      <a href="#principles">원칙</a><a href="#color">색</a><a href="#type">글자</a><a href="#signal">신호선</a><a href="#controls">버튼</a>
+      <a href="#sections">섹션</a><a href="#data">표·목록</a><a href="#player">플레이어</a><a href="#media">사진·인물</a><a href="#contact">문의·푸터</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+<section class="section">
+  <div class="sec-head"><div class="sec-head__big">System</div><div class="sec-head__kor">디자인 시스템</div><p class="sec-head__desc">공식 로고에서 뽑은 규칙과 부품입니다. 사이트의 모든 페이지는 이 부품만으로 만듭니다. 사용법은 <code>design-system/README.md</code>.</p></div>
+
+  <!-- 원칙 -->
+  <div class="sg-block" id="principles">
+    <h2 class="sg-h">원칙</h2>
+    <p class="sg-p">로고에 없는 것은 새로 들여오지 않습니다.</p>
+    <ul class="sg-rules">
+      <li><b>색</b> 흑백과 회색만. 강조색을 두지 않습니다. 카카오 노랑, 네이버 초록은 그 채널 버튼에만 씁니다.</li>
+      <li><b>선</b> 로고 테두리(양끝이 꺾이고 가운데 피크가 튀는 선)가 유일한 장식입니다. 아이콘, 그라데이션, 그림자는 쓰지 않습니다.</li>
+      <li><b>기울기</b> 버튼, 칩, 토글, 채널 표시는 모두 12도 평행사변형입니다. 둥근 모서리는 쓰지 않습니다.</li>
+      <li><b>글자</b> 라틴은 굵은 이탤릭(로고), 한글 제목은 G마켓 산스, 본문은 SUIT. 한글에 이탤릭을 걸지 않습니다.</li>
+      <li><b>배치</b> 카드 격자 대신 선으로 나눈 목록과 표. 2단은 7:5, 5:7, 1:1을 섹션마다 바꿔 씁니다.</li>
+      <li><b>카피</b> 슬로건 대신 사실(위치, 인원, 곡 수, 금액, 기간). 자리 표시(<span class="ph">점선</span>)는 공개 전에 모두 실제 값으로 바꿉니다.</li>
+      <li><b>움직임</b> 신호선이 한 번 그려지는 것과 색 전환뿐. 튀는 이징, 떠오르는 호버는 쓰지 않습니다.</li>
+    </ul>
+  </div>
+
+  <!-- 색 -->
+  <div class="sg-block" id="color">
+    <h2 class="sg-h">색</h2>
+    <p class="sg-p">컴포넌트는 역할 이름(<code>--fg</code>, <code>--line</code> …)만 씁니다. 그래서 <code>data-theme="light"</code> 안에 넣으면 저절로 뒤집힙니다.</p>
+    <div class="sg-swatches" id="swatches"></div>
+    <div class="split split--1-1 mt-l">
+      <div class="sg-demo"><p class="caption">data-theme="dark" (기본)</p><div class="actions mt-m"><a class="btn btn--primary" href="#">1차 버튼</a><a class="btn btn--outline" href="#">2차 버튼</a></div></div>
+      <div class="sg-demo" data-theme="light"><p class="caption">data-theme="light"</p><div class="actions mt-m"><a class="btn btn--primary" href="#">1차 버튼</a><a class="btn btn--outline" href="#">2차 버튼</a></div></div>
+    </div>
+  </div>
+
+  <!-- 글자 -->
+  <div class="sg-block" id="type">
+    <h2 class="sg-h">글자</h2>
+    <p class="sg-p">크기는 토큰으로만 정합니다. 화면 폭에 따라 커지는 것은 display, h1, h2, quote 네 가지입니다.</p>
+    <div class="sg-type">
+      <div><code>.sec-head__big<br>--size-display</code><span class="sec-head__big">Mixing</span></div>
+      <div><code>.contact__title<br>--size-h2</code><span class="contact__title">편한 방법으로 연락 주세요.</span></div>
+      <div><code>.hero__title<br>--size-h1</code><span class="hero__title" style="margin:0">합정동 지하 1층에서 녹음합니다.</span></div>
+      <div><code>.lede<br>--size-lede</code><span class="lede">믹싱은 설명보다 결과로 판단하시는 게 맞습니다.</span></div>
+      <div><code>body<br>--size-body</code><span>엔지니어 3명이 일합니다. 첫 음원을 내는 분도 같은 방에서 작업합니다.</span></div>
+      <div><code>.kv__price dd<br>--size-price</code><dl class="kv kv__price" style="border:0"><dd>400,000<small>원부터</small></dd></dl></div>
+      <div><code>.caption<br>--size-caption</code><span class="caption">Recent sessions</span></div>
+    </div>
+  </div>
+
+  <!-- 신호선 -->
+  <div class="sg-block" id="signal">
+    <h2 class="sg-h">신호선</h2>
+    <p class="sg-p">섹션 사이에 둡니다. 피크 위치(<code>data-peaks</code>)를 섹션마다 다르게 주세요. 같은 모양이 반복되면 장식처럼 보입니다.</p>
+    <svg class="signal" data-peaks=".18" data-draw aria-hidden="true"><path/></svg>
+    <svg class="signal signal--strong signal--tall mt-m" data-peaks=".55,.78" data-draw aria-hidden="true"><path/></svg>
+    <pre class="sg-code mt-m">&lt;svg class="signal" data-peaks=".18" data-draw aria-hidden="true"&gt;&lt;path/&gt;&lt;/svg&gt;
+&lt;svg class="signal signal--strong signal--tall" data-peaks=".55,.78" data-draw aria-hidden="true"&gt;&lt;path/&gt;&lt;/svg&gt;</pre>
+  </div>
+
+  <!-- 버튼 -->
+  <div class="sg-block" id="controls">
+    <h2 class="sg-h">버튼 · 칩 · 토글</h2>
+    <p class="sg-p">한 화면에 1차 버튼은 하나. 나머지는 2차 버튼이나 텍스트 링크로 둡니다.</p>
+    <div class="sg-demo stack-m">
+      <div class="actions"><a class="btn btn--primary" href="#">작업 문의</a><a class="btn btn--outline" href="#">믹싱 견적 받기</a><a class="link" href="#">파일 준비하는 법</a></div>
+      <div class="actions"><a class="btn btn--naver" href="#">네이버에서 예약하기</a><a class="btn btn--kakao" href="#">카카오톡 문의</a><a class="btn btn--primary btn--sm" href="#">작게</a></div>
+      <div class="chips" role="group" aria-label="예시"><button class="chip" aria-pressed="true">전체</button><button class="chip" aria-pressed="false">믹싱</button><button class="chip" aria-pressed="false">마스터링</button></div>
+      <div class="toggle" role="group" aria-label="예시"><button aria-pressed="true">BEFORE</button><button aria-pressed="false">AFTER</button></div>
+      <div class="tabs" role="group" aria-label="예시"><button aria-pressed="true">Title Track</button><button aria-pressed="false">Midnight</button></div>
+    </div>
+    <pre class="sg-code">&lt;a class="btn btn--primary" href="…"&gt;작업 문의&lt;/a&gt;        1차. 화면에 하나
+&lt;a class="btn btn--outline" href="…"&gt;믹싱 견적 받기&lt;/a&gt;   2차
+&lt;a class="btn btn--naver"&gt; / btn--kakao                  외부 채널로 나갈 때만
+&lt;button class="chip" aria-pressed="true"&gt;                 필터
+&lt;div class="toggle"&gt;&lt;button aria-pressed&gt;…               둘 중 하나 고르기
+&lt;div class="tabs"&gt;&lt;button aria-pressed&gt;…                 가벼운 전환</pre>
+  </div>
+
+  <!-- 섹션 -->
+  <div class="sg-block" id="sections">
+    <h2 class="sg-h">섹션 머리 · 2단</h2>
+    <p class="sg-p">모든 섹션은 영문 큰 제목 + 한글 제목으로 시작합니다. 설명은 한 줄, 손님이 할 행동을 적습니다.</p>
+    <div class="sg-demo">
+      <div class="sec-head" style="margin-bottom:0"><div class="sec-head__big">Works</div><div class="sec-head__kor">작업</div><p class="sec-head__desc">제목을 누르면 맡은 일과 들을 수 있는 곳이 나옵니다.</p></div>
+    </div>
+    <pre class="sg-code">&lt;section class="section page" id="works"&gt;
+  &lt;div class="sec-head"&gt;
+    &lt;div class="sec-head__big"&gt;Works&lt;/div&gt;&lt;div class="sec-head__kor"&gt;작업&lt;/div&gt;
+    &lt;p class="sec-head__desc"&gt;한 줄 설명&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="split"&gt; 7:5 │ split--5-7 │ split--1-1 &lt;/div&gt;
+&lt;/section&gt;
+&lt;section data-theme="light"&gt;&lt;div class="section page"&gt;…&lt;/div&gt;&lt;/section&gt;   반전 지면</pre>
+  </div>
+
+  <!-- 표·목록 -->
+  <div class="sg-block" id="data">
+    <h2 class="sg-h">표 · 목록</h2>
+    <p class="sg-p">정보는 카드가 아니라 선으로 나눈 행에 둡니다. 머리선은 굵게(<code>--line-strong</code>), 행 사이는 가늘게(<code>--line</code>).</p>
+    <div class="split split--1-1">
+      <div>
+        <p class="caption" style="margin-bottom:12px">.kv — 가격 조건</p>
+        <dl class="kv">
+          <div class="kv__price"><dt>곡당</dt><dd><span class="ph">400,000</span><small>원부터</small></dd></div>
+          <div><dt>수정</dt><dd><span class="ph">2</span>회 포함</dd></div>
+          <div><dt>기간</dt><dd>파일 받은 날부터 <span class="ph">7</span>일</dd></div>
+        </dl>
+        <p class="caption" style="margin:40px 0 12px">.session-log — 최근 작업</p>
+        <div class="session-log">
+          <div class="session-log__head"><span class="caption">Recent sessions</span><span>11월 24일 업데이트</span></div>
+          <ol><li><span class="session-log__date">11.24</span><span>아티스트 A <span class="session-log__song">— Title Track</span></span><span class="session-log__role">MIX · MST</span></li>
+          <li><span class="session-log__date">11.19</span><span>아티스트 B <span class="session-log__song">— Midnight</span></span><span class="session-log__role">MST</span></li></ol>
+        </div>
+      </div>
+      <div class="sg-demo" data-theme="light">
+        <p class="caption" style="margin-bottom:12px">.rate-table — 녹음 요금</p>
+        <table class="rate-table">
+          <tr class="rate-table__main"><td>1프로 · <span class="ph">3</span>시간<small>엔지니어 포함</small></td><td><span class="ph">200,000</span></td></tr>
+          <tr><td>1시간 연장</td><td><span class="ph">60,000</span></td></tr>
+        </table>
+        <p class="caption" style="margin:40px 0 12px">.steps — 진행 순서</p>
+        <ol class="steps"><li><b>연락</b><span>곡 수, 원하는 날짜만</span></li><li><b>견적</b><span>보통 2시간 안에</span></li></ol>
+      </div>
+    </div>
+    <p class="caption" style="margin:48px 0 12px">.works-index — 작업 색인 (data-snr="works", 행은 서버가 그림)</p>
+    <div class="split split--5-7" data-snr="works">
+      <div><div class="cover" data-part="cover"></div><div class="cover-caption"><div><b data-part="title"></b><span data-part="sub"></span></div><span class="caption" data-part="roles"></span></div></div>
+      <div class="works-index">
+        <div class="chips" role="group" aria-label="역할로 거르기"><button class="chip" aria-pressed="true" data-filter="ALL">전체</button><button class="chip" aria-pressed="false" data-filter="MIX">믹싱</button><button class="chip" aria-pressed="false" data-filter="MST">마스터링</button></div>
+        <table><thead><tr><th>곡</th><th>아티스트</th><th>맡은 일</th></tr></thead><tbody>
+          <tr class="works-index__row" data-roles="MIX MST" data-artist="아티스트 A" data-year="2026"><td class="works-index__title"><button aria-expanded="false">Title Track</button></td><td class="works-index__artist">아티스트 A</td><td class="works-index__role">MIX · MST</td></tr>
+          <tr class="works-index__more"><td colspan="3"><div class="works-index__detail"><div><div class="works-index__detail-in"><span>엔지니어: <span class="ph">이름</span></span><a class="link" href="#">Spotify</a></div></div></div></td></tr>
+          <tr class="works-index__row" data-roles="MST" data-artist="아티스트 B" data-year="2026"><td class="works-index__title"><button aria-expanded="false">Midnight</button></td><td class="works-index__artist">아티스트 B</td><td class="works-index__role">MST</td></tr>
+          <tr class="works-index__more"><td colspan="3"><div class="works-index__detail"><div><div class="works-index__detail-in"><a class="link" href="#">Melon</a></div></div></div></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 플레이어 -->
+  <div class="sg-block" id="player">
+    <h2 class="sg-h">A/B 플레이어</h2>
+    <p class="sg-p">마스터링 전후 비교. 실제 파일은 곡 버튼에 <code>data-before</code>, <code>data-after</code>를 주면 됩니다. 아래는 합성 음원입니다.</p>
+    <div class="ab-player" data-snr="ab-player">
+      <div class="ab-player__top">
+        <div class="tabs" data-part="tracks" role="group" aria-label="곡 선택"><button data-demo-bpm="118" data-demo-root="45" data-meta="K-Pop · 118 BPM">Title Track</button><button data-demo-bpm="88" data-demo-root="41" data-meta="R&amp;B · 88 BPM">Midnight</button></div>
+        <span class="ab-player__meta" data-part="meta"></span>
+      </div>
+      <div class="ab-player__screen" data-part="screen"><canvas></canvas><span class="ab-player__state caption" data-part="state">Before</span></div>
+      <div class="ab-player__progress"><i data-part="progress"></i></div>
+      <div class="ab-player__ctrl">
+        <button class="btn btn--primary ab-player__play" data-part="play">재생</button>
+        <div class="toggle" role="group" aria-label="전후 선택"><button data-ab="before" aria-pressed="true">BEFORE</button><button data-ab="after" aria-pressed="false">AFTER</button></div>
+        <label><input type="checkbox" data-part="match" checked> 음량 맞춰서 듣기</label>
+        <span class="ab-player__hint">B 키로 전환</span>
+      </div>
+    </div>
+    <pre class="sg-code">&lt;button data-before="/audio/t1-before.mp3" data-after="/audio/t1-after.mp3"
+        data-meta="K-Pop · 118 BPM"&gt;Title Track&lt;/button&gt;
+선택: data-after-gain-db="-2.5"  자동 음량 맞춤 대신 직접 값(두 파일의 LUFS 차이)</pre>
+  </div>
+
+  <!-- 사진·인물 -->
+  <div class="sg-block" id="media">
+    <h2 class="sg-h">사진 · 장비 · 인물</h2>
+    <p class="sg-p">사진 칸은 6개 고정 배치입니다. <code>&lt;figure data-caption="컨트롤룸"&gt;&lt;img …&gt;&lt;/figure&gt;</code></p>
+    <div class="photo-grid">
+      <figure data-caption="컨트롤룸"></figure><figure data-caption="보컬 부스"></figure><figure data-caption="녹음 중"></figure>
+      <figure data-caption="마이크"></figure><figure data-caption="라운지"></figure><figure data-caption="라이브룸"></figure>
+    </div>
+    <div class="split mt-l">
+      <div class="gear">
+        <div><h3 class="caption">Microphones</h3><ul><li><span>Neumann U87 Ai</span><span>보컬</span></li><li><span>Shure SM7B</span><span>랩</span></li></ul></div>
+        <div><h3 class="caption">Monitors</h3><ul><li><span>ATC SCM25A</span><span>메인</span></li><li><span>Yamaha NS-10M</span><span>서브</span></li></ul></div>
+      </div>
+      <div><div class="map-embed"></div><dl class="kv kv--plain"><div><dt>주소</dt><dd><span class="ph">서울 마포구 OO로 00</span></dd></div></dl></div>
+    </div>
+    <ul class="people mt-l">
+      <li><div class="people__face"></div><div><h3><span class="ph">이름</span></h3><div class="people__role caption">Mixing · Mastering</div><p>한두 줄 소개.</p></div><div class="people__credits">아티스트 A — Title Track (Mix)<br><a class="link" href="#">참여작 전체</a></div></li>
+    </ul>
+    <div class="split mt-l">
+      <div class="quote"><blockquote>“큰 후기 하나. 무엇이 좋았는지 구체적인 것.”</blockquote><cite>김○○ · 싱글 믹싱 · 2026년 10월</cite></div>
+      <div class="quote-list"><div class="quote quote--small"><blockquote>“작은 후기.”</blockquote><cite>이○○ · 마스터링</cite></div><div class="quote quote--small"><blockquote>“작은 후기.”</blockquote><cite>박○○ · 녹음</cite></div></div>
+    </div>
+  </div>
+
+  <!-- 문의·푸터 -->
+  <div class="sg-block" id="contact">
+    <h2 class="sg-h">문의 창구</h2>
+    <p class="sg-p">색 표시는 그 채널의 브랜드색. 오른쪽 동사는 누르면 일어나는 일입니다.</p>
+    <div class="split split--5-7 split--gutter">
+      <div><h2 class="contact__title">작업할 곡이 있으면<br>연락 주세요.</h2><p class="contact__desc">곡 수와 날짜만 알려 주셔도 됩니다.</p></div>
+      <ul class="channels">
+        <li><a href="#"><span class="channels__mark channels__mark--kakao"></span><span><b>카카오톡</b><span class="channels__sub">가장 빨리 답합니다</span></span><span class="channels__go caption">Open</span></a></li>
+        <li><a href="#"><span class="channels__mark channels__mark--naver"></span><span><b>네이버 예약</b><span class="channels__sub">녹음 날짜를 바로 잡을 때</span></span><span class="channels__go caption">Book</span></a></li>
+        <li><a href="#"><span class="channels__mark"></span><span><b>문의 폼</b><span class="channels__sub">곡 정보를 정리해서</span></span><span class="channels__go caption">Write</span></a></li>
+        <li><a href="#"><span class="channels__mark channels__mark--line"></span><span><b>이메일</b><span class="channels__sub">파일 링크가 있을 때</span></span><span class="channels__go caption">Mail</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="page"><img class="site-footer__logo" src="assets/logo-white.svg" alt="SNR Sound">site-footer · mobile-bar(960px 이하에서 하단 고정) · draft-tag(시안 표시)는 mockup/index.html에서 확인하세요.</div></footer>
+
+<script>
+// 색 견본: tokens.css의 값을 읽어서 그린다(토큰을 바꾸면 여기도 바뀐다)
+(function () {
+  var names = ["color-black","color-white","color-gray-100","color-gray-300","color-gray-500","color-gray-700","color-gray-800","color-gray-050","color-brand-kakao","color-brand-naver"];
+  var cs = getComputedStyle(document.documentElement), box = document.getElementById("swatches");
+  names.forEach(function (n) {
+    var v = cs.getPropertyValue("--" + n).trim(), el = document.createElement("div");
+    el.className = "sg-sw";
+    el.innerHTML = '<i style="background:var(--' + n + ')"></i><div>--' + n + '<br><code>' + v + '</code></div>';
+    box.appendChild(el);
+  });
+})();
+</script>
+<script src="js/signal.js"></script>
+<script src="js/works-index.js"></script>
+<script src="js/ab-player.js"></script>
+</body>
+</html>

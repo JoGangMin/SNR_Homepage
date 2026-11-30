@@ -1,0 +1,5 @@
+/* 글꼴 불러오기. 운영 때는 직접 호스팅(woff2 서브셋)으로 바꾸는 것을 권장한다.
+   Montserrat는 이탤릭 600–900만 쓴다. 바로체(정체)는 쓰지 않는다. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,600;1,700;1,800;1,900&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/webfontworld/gmarket/GmarketSans.css");
+@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");

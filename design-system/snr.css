@@ -1,0 +1,7 @@
+/* SNR Sound 디자인 시스템 — 한 줄로 전부 불러오기
+   <link rel="stylesheet" href="design-system/snr.css">
+   운영 빌드에서는 번들러로 하나로 합친다(@import는 차례로 받아서 느리다). */
+@import url("css/fonts.css");
+@import url("tokens/tokens.css");
+@import url("css/base.css");
+@import url("css/components.css");

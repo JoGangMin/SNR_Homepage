@@ -1,0 +1,122 @@
+# SNR Sound 디자인 시스템
+
+공식 로고(흑백, 신호선 테두리, 굵은 이탤릭)에서 뽑은 토큰과 부품입니다. 홈페이지 시안 v3(`mockup/index.html`)는 이 폴더의 파일만으로 만들어져 있습니다.
+
+- 부품 카탈로그: `design-system/index.html` (브라우저로 열기)
+- 실제 페이지 예시: `mockup/index.html`
+
+## 구성
+
+```
+design-system/
+├─ snr.css               전체 불러오기(아래 4개를 @import)
+├─ tokens/
+│  ├─ tokens.json        ★ 원본. 색·글자·간격·기울기·움직임 값
+│  ├─ tokens.css         자동 생성(직접 고치지 않음)
+│  └─ build-tokens.mjs   json → css 변환(의존성 없음)
+├─ css/
+│  ├─ fonts.css          웹폰트 불러오기
+│  ├─ base.css           리셋, 글자, 레이아웃(.page .section .split), 작은 클래스
+│  └─ components.css     버튼, 신호선, 섹션 머리, 표, 플레이어 …
+├─ js/
+│  ├─ signal.js          신호선 그리기
+│  ├─ works-index.js     작업 색인(필터, 행 펼치기, 대표 커버)
+│  └─ ab-player.js       마스터링 전후 A/B 플레이어
+├─ assets/               로고. logo.svg(글자색을 따라감), logo-white.svg, logo-black.svg, 공식 PNG 2종
+└─ index.html            부품 카탈로그
+```
+
+## 쓰는 법
+
+```html
+<link rel="stylesheet" href="/design-system/snr.css">
+…
+<script src="/design-system/js/signal.js"></script>
+<script src="/design-system/js/works-index.js"></script>   <!-- 작업 색인이 있는 페이지만 -->
+<script src="/design-system/js/ab-player.js"></script>     <!-- 플레이어가 있는 페이지만 -->
+```
+
+스크립트는 프레임워크 없는 일반 스크립트입니다. 불러오면 `data-snr="works"`, `data-snr="ab-player"`, `.signal`을 찾아 스스로 붙습니다. 나중에 화면에 추가한 요소는 `new SNR.Works(el)`, `new SNR.ABPlayer(el)`, `SNR.signal.mount(svg)`로 붙입니다. ES 모듈이 아니어서 파일을 더블클릭해 열어도(`file://`) 동작합니다.
+
+## 토큰 바꾸기
+
+1. `tokens/tokens.json`을 고칩니다.
+2. `node design-system/tokens/build-tokens.mjs`를 실행합니다.
+3. `tokens.css`가 다시 만들어집니다.
+
+`tokens.json`은 W3C Design Tokens 형식이라 나중에 Tailwind 설정, Figma 변수, 다른 빌드 도구로 옮길 때 그대로 씁니다.
+
+### 색은 역할 이름으로
+
+컴포넌트는 `--color-gray-700` 같은 원색 이름을 직접 쓰지 않고 역할 이름만 씁니다.
+
+| 역할 | 어두운 지면(기본) | 흰 지면(`data-theme="light"`) | 용도 |
+|---|---|---|---|
+| `--bg` / `--fg` | 검정 / 흰색 | 흰색 / 검정 | 바탕, 글자 |
+| `--fg-2` | gray-100 | gray-700 | 본문 보조 |
+| `--fg-3` | gray-300 | gray-500 | 설명, 메타 |
+| `--fg-4` | gray-500 | gray-300 | 힌트, 비활성, 신호선 기본색 |
+| `--line` / `--line-strong` | gray-700 / 흰색 | gray-100 / 검정 | 행 구분선 / 머리선 |
+| `--surface` | gray-800 | gray-050 | 사진·커버·지도 자리 |
+
+섹션에 `data-theme="light"`를 달면 그 안의 모든 부품이 저절로 뒤집힙니다(시안의 녹음 섹션).
+
+## 부품 목록
+
+| 분류 | 클래스 | 메모 |
+|---|---|---|
+| 레이아웃 | `.page` `.section` `.split` `.split--5-7` `.split--1-1` | 2단은 섹션마다 비율을 바꿔 씁니다 |
+| 글자 | `.caption` `.t-latin` `.t-korean` `.lede` `.muted` `.soft` `.small` | 라틴 이탤릭은 한글에 쓰지 않습니다 |
+| 링크·자리 | `.link` `.ph` | `.ph`(점선)는 공개 전에 하나도 남으면 안 됩니다 |
+| 버튼 | `.btn` + `--primary` `--outline` `--naver` `--kakao` `--sm`, `.actions` | 1차 버튼은 화면에 하나 |
+| 선택 | `.chips` `.chip` / `.toggle` / `.tabs` | 상태는 `aria-pressed` |
+| 신호선 | `.signal` + `--strong` `--tall`, `data-peaks` `data-draw` | 섹션마다 피크 위치를 다르게 |
+| 섹션 머리 | `.sec-head` `__big` `__kor` `__desc` | |
+| 헤더·히어로 | `.site-header` `.hero` `.session-log` | |
+| 작업 | `.cover` `.cover-caption` `.works-index` | 행은 서버가 HTML로 그림(검색 노출) |
+| 표·목록 | `.kv` `.kv__price` `.kv--plain` `.rate-table` `.notes` `.steps` `.gear` | |
+| 플레이어 | `.ab-player` | 아래 참고 |
+| 사진·지도·인물 | `.photo-grid` `.map-embed` `.people` | 사진 칸은 6개 고정 배치 |
+| 후기 | `.quote` `.quote--small` `.quote-list` | 별점은 쓰지 않습니다 |
+| 문의·푸터 | `.contact__title` `.channels` `.site-footer` `.mobile-bar` | |
+
+각 부품의 HTML은 `index.html`(카탈로그)과 `mockup/index.html`에서 복사해 씁니다.
+
+## A/B 플레이어에 실제 음원 넣기
+
+곡 버튼 하나가 곡 하나입니다.
+
+```html
+<button data-before="/audio/t1-before.mp3" data-after="/audio/t1-after.mp3"
+        data-meta="K-Pop · 118 BPM">Title Track</button>
+```
+
+- 전과 후는 같은 길이, 같은 시작점으로 잘라 둡니다. 둘을 동시에 재생하고 소리 크기만 바꾸므로, 전환할 때 위치가 그대로 이어집니다.
+- "음량 맞춰서 듣기"가 켜져 있으면 두 파일의 평균 음량(RMS)을 자동으로 같게 맞춥니다. 엔지니어가 측정한 LUFS 차이를 직접 넣으려면 `data-after-gain-db="-2.5"`처럼 적습니다.
+- 파일은 30초 안팎의 하이라이트 구간, MP3 192kbps 정도면 충분합니다. 원본 WAV를 그대로 올리지 마세요.
+- `data-before`와 `data-after`가 없으면 시안용 합성 음원으로 재생됩니다(`data-demo-bpm`, `data-demo-root`).
+- 다른 사이트에서 파일을 가져오면 그 서버가 CORS를 허용해야 합니다.
+
+## 지켜야 할 규칙
+
+카탈로그 첫 부분 "원칙"과 같습니다. 새 부품을 만들 때 먼저 확인합니다.
+
+1. 색은 흑백과 회색만 씁니다. 브랜드색(카카오, 네이버)은 그 채널 버튼과 표시에만 씁니다.
+2. 장식은 신호선 하나만 둡니다. 아이콘 타일, 그라데이션, 그림자, 글래스 효과는 쓰지 않습니다.
+3. 기울기는 12도(`--shape-slant`) 하나로 통일하고, 둥근 모서리는 쓰지 않습니다.
+4. 정보는 카드 격자가 아니라 선으로 나눈 목록과 표에 둡니다.
+5. 움직임은 신호선이 한 번 그려지는 것과 색 전환까지만 씁니다. `prefers-reduced-motion`을 켜 둔 사용자에게는 움직임이 꺼집니다.
+6. 카피는 슬로건 대신 사실로 씁니다. "다양한", "최고의", "~을 통해"는 쓰지 않습니다.
+
+## 로고
+
+- `assets/logo*.svg`는 공식 로고 파일(DE SPACE, 2021, AI/PDF)의 윤곽선을 그대로 옮긴 것입니다. 모양을 고치지 않습니다.
+- 어두운 지면에는 `logo-white.svg`, 흰 지면에는 `logo-black.svg`를 씁니다. 지면에 따라 색이 저절로 바뀌어야 하면 `logo.svg` 내용을 HTML에 직접 넣습니다(`fill="currentColor"`).
+- 공식 PNG(`logo-white.png`, `logo-black.png`, 4000×1144)는 SNS 공유 이미지나 메일처럼 SVG를 못 쓰는 곳에만 씁니다.
+- 신호선(`signal.js`)의 피크 모양과 12도 기울기는 이 로고 좌표에서 잰 값입니다.
+
+## 남은 일
+
+- **웹폰트 직접 호스팅**: 지금은 Google Fonts와 jsDelivr CDN에서 받습니다. 운영할 때는 쓰는 글자만 남긴 woff2 파일로 바꿉니다.
+- **영문 페이지**: 영문 본문 글꼴은 SUIT의 라틴 글자를 씁니다. 영문 페이지 시안을 만들 때 다시 확인합니다.
+- **기술 스택이 정해지면** `snr.css`를 번들러로 하나로 합치고, JS 세 파일을 그 프레임워크의 컴포넌트로 감쌉니다. 클래스 이름과 토큰은 그대로 둡니다.

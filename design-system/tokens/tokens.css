@@ -1,0 +1,76 @@
+/* 자동 생성 파일. 직접 고치지 말고 tokens.json을 고친 뒤
+   node design-system/tokens/build-tokens.mjs 를 실행하세요. */
+
+:root {
+  --color-black: #000000; /* 로고 바탕 */
+  --color-white: #ffffff; /* 로고 글자 */
+  --color-gray-100: #d6d6d6;
+  --color-gray-300: #9b9b9b;
+  --color-gray-500: #5f5f5f;
+  --color-gray-700: #262626;
+  --color-gray-800: #141414;
+  --color-gray-050: #f0f0f0; /* 밝은 지면의 사진·지도 자리 */
+  --color-brand-kakao: #fee500; /* 카카오톡 버튼·표시에만 */
+  --color-brand-naver: #03c75a; /* 네이버 예약·지도 버튼·표시에만 */
+  --font-latin: "Montserrat", sans-serif; /* 이탤릭 600–900만. 로고 글자 계열 */
+  --font-korean: "GmarketSans", sans-serif; /* 한글 제목. 500·700 */
+  --font-body: "SUIT Variable", "SUIT", sans-serif; /* 본문 */
+  --size-display: clamp(48px, 8.5vw, 128px); /* 섹션 영문 제목 WORKS, MIXING */
+  --size-h1: clamp(22px, 2.4vw, 30px);
+  --size-h2: clamp(28px, 3.6vw, 46px); /* 문의 섹션 같은 큰 한글 제목 */
+  --size-quote: clamp(20px, 2.2vw, 27px);
+  --size-lede: 22px;
+  --size-title: 20px; /* 섹션 한글 제목 */
+  --size-price: 30px;
+  --size-price-xl: 38px;
+  --size-body: 16px;
+  --size-row: 15px; /* 표·목록 행 */
+  --size-small: 14px;
+  --size-meta: 13px;
+  --size-caption: 12px; /* 라틴 대문자 라벨 */
+  --space-gutter: clamp(20px, 4vw, 64px);
+  --space-page-max: 1320px;
+  --space-section-top: 96px;
+  --space-section-bottom: 104px;
+  --space-section-top-m: 64px;
+  --space-section-bottom-m: 72px;
+  --space-head-gap: 56px; /* 섹션 머리와 본문 사이 */
+  --space-col-gap: 56px;
+  --space-row-y: 13px; /* 표 행 위아래 여백 */
+  --shape-slant: 12deg; /* 로고 테두리 양끝 기울기. 버튼·필터·토글에 같은 각도 */
+  --shape-btn-h: 50px;
+  --shape-btn-h-sm: 40px;
+  --shape-header-h: 68px;
+  --motion-ease: cubic-bezier(0.25, 1, 0.5, 1); /* ease-out-quart. 바운스 금지 */
+  --motion-fast: 150ms;
+  --motion-draw: 1400ms; /* 신호선이 한 번 그려지는 시간 */
+}
+
+/* 역할 색: 기본은 어두운 지면 */
+:root,
+[data-theme="dark"] {
+  --bg: var(--color-black);
+  --fg: var(--color-white);
+  --fg-2: var(--color-gray-100); /* 본문 보조 */
+  --fg-3: var(--color-gray-300); /* 설명·메타 */
+  --fg-4: var(--color-gray-500); /* 힌트·비활성 */
+  --line: var(--color-gray-700); /* 행 구분선 */
+  --line-strong: var(--color-white); /* 표·목록 머리선 */
+  --surface: var(--color-gray-800); /* 사진·커버 자리 */
+  --placeholder: var(--color-gray-300); /* 자리 표시 점선 */
+  --hover: var(--color-gray-100); /* 1차 버튼 호버 */
+}
+
+/* 반전된 흰 지면 (녹음 섹션 등) */
+[data-theme="light"] {
+  --bg: var(--color-white);
+  --fg: var(--color-black);
+  --fg-2: var(--color-gray-700);
+  --fg-3: var(--color-gray-500);
+  --fg-4: var(--color-gray-300);
+  --line: var(--color-gray-100);
+  --line-strong: var(--color-black);
+  --surface: var(--color-gray-050);
+  --placeholder: var(--color-gray-500);
+  --hover: var(--color-gray-700);
+}

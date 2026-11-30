@@ -1,0 +1,82 @@
+/* 작업 색인: 역할 필터 + 행 펼치기 + 대표 커버 바꾸기.
+   표의 행은 HTML에 미리 있어야 한다(검색엔진이 읽을 수 있게). 이 스크립트는 동작만 붙인다.
+
+   <div data-snr="works">
+     … <div class="cover" data-part="cover"></div>
+       <b data-part="title"></b><span data-part="sub"></span><span data-part="roles"></span>
+     … <div class="chips"><button class="chip" data-filter="ALL" aria-pressed="true">전체</button> …</div>
+       <tr class="works-index__row" data-roles="MIX MST" data-artist="아티스트 A" data-year="2026" data-cover="cover.jpg">
+         <td class="works-index__title"><button aria-expanded="false">곡 제목</button></td> …
+       </tr>
+       <tr class="works-index__more"> … 펼쳤을 때 보일 내용 … </tr>
+   </div> */
+(function () {
+  var SNR = (window.SNR = window.SNR || {});
+  var LABEL = { MIX: "Mix", MST: "Master", REC: "Rec" };
+
+  // 커버 이미지가 없을 때 쓰는 자리 그림: 회색 면 + 신호선 한 줄
+  function placeholderCover(i) {
+    var g = [20, 38, 28, 48, 16, 34, 24, 44, 30, 40][i % 10], y = 62 + (i % 3) * 6, x = 20 + ((i * 5) % 30), top = 30 + (i % 4) * 6;
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="커버 이미지 자리"><rect width="100" height="100" fill="hsl(0 0% ' + g / 3 + '%)"/>' +
+      '<path d="M0 ' + y + " L" + x + " " + y + " L" + (x + 4) + " " + top + " L" + (x + 8) + " " + (y + 8) + " L" + (x + 12) + " " + y + " L100 " + y +
+      '" stroke="hsl(0 0% ' + (60 + g) + '%)" stroke-width=".8" fill="none"/></svg>';
+  }
+
+  function Works(root) {
+    var rows = Array.prototype.slice.call(root.querySelectorAll(".works-index__row"));
+    var part = function (n) { return root.querySelector('[data-part="' + n + '"]'); };
+    var cover = part("cover"), title = part("title"), sub = part("sub"), roles = part("roles");
+    var chips = root.querySelectorAll("[data-filter]");
+
+    function feature(row) {
+      var i = rows.indexOf(row), d = row.dataset;
+      if (cover) {
+        if (d.cover) {
+          var img = document.createElement("img");
+          img.src = d.cover; img.alt = "";
+          cover.replaceChildren(img);
+        } else cover.innerHTML = placeholderCover(i);
+      }
+      if (title) title.textContent = row.querySelector(".works-index__title").textContent.trim();
+      if (sub) sub.textContent = [d.artist, d.year].filter(Boolean).join(" · ");
+      if (roles) roles.textContent = (d.roles || "").split(/\s+/).filter(Boolean).map(function (r) { return LABEL[r] || r; }).join(" · ");
+    }
+
+    rows.forEach(function (row) {
+      var btn = row.querySelector(".works-index__title button"), more = row.nextElementSibling;
+      if (!btn) return;
+      if (more && more.classList.contains("works-index__more")) {
+        if (!more.id) more.id = "works-more-" + Math.random().toString(36).slice(2, 8);
+        btn.setAttribute("aria-controls", more.id);
+      }
+      btn.addEventListener("click", function () {
+        var open = !row.classList.contains("is-open");
+        row.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open);
+        feature(row);
+      });
+    });
+
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var f = chip.dataset.filter;
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip); });
+        rows.forEach(function (row) {
+          var show = f === "ALL" || (row.dataset.roles || "").split(/\s+/).indexOf(f) > -1;
+          row.hidden = !show;
+          var more = row.nextElementSibling;
+          if (more && more.classList.contains("works-index__more")) more.hidden = !show;
+        });
+      });
+    });
+
+    if (rows[0]) feature(rows[0]);
+    this.feature = feature;
+  }
+
+  SNR.Works = Works;
+  SNR.placeholderCover = placeholderCover;
+
+  function boot() { document.querySelectorAll('[data-snr="works"]').forEach(function (el) { el._snr = new Works(el); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
