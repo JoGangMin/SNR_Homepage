@@ -91,14 +91,16 @@
 .site-header__bar { display: flex; align-items: center; gap: 36px; height: var(--shape-header-h); max-width: none; }
 .site-header__logo { margin-right: auto; height: 34px; }
 .site-header__logo img { height: 100%; width: auto; }
-.site-header__nav { display: flex; gap: 28px; font-size: 15px; color: var(--fg-2); }
+/* 메뉴 글자: 로고·버튼처럼 굵게, 같은 기울기. 한글 글꼴엔 기울인 꼴이 없어 글자 칸을 기울인다 */
+.site-header__nav { display: flex; gap: 28px; font-family: var(--font-korean); font-weight: 700; font-size: 14px; letter-spacing: .01em; color: var(--fg-2); }
 .site-header__nav a { text-decoration: none; }
+.site-header__nav a > span { display: inline-block; transform: skewX(-10deg); } /* 글자만 기울인다(휴대폰 메뉴의 구분선은 곧게) */
 .site-header__nav a:hover, .site-header__nav a[aria-current="page"] { color: var(--fg); }
-.site-header__lang { font-size: 12px; color: var(--fg-3); }
+.site-header__lang { font-family: var(--font-latin); font-style: italic; font-weight: 700; font-size: 12px; letter-spacing: .04em; color: var(--fg-3); }
 .site-header__lang a { text-decoration: none; }
 .site-header__lang [aria-current] { color: var(--fg); font-weight: 700; }
 .site-header__menu { display: none; font-weight: 700; }
-.site-header__nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
+.site-header__nav a[aria-current="page"] > span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
 @media (max-width: 960px) {
   .site-header__nav, .site-header__lang, .site-header__bar > .btn { display: none; }
   .site-header__menu { display: block; }

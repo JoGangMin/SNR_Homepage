@@ -15,7 +15,7 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
     meta = dict(re.findall(r"^(\w+):\s*(.+)$", re.match(r"<!--(.*?)-->", text, re.S).group(1), re.M))
     body = re.sub(r"^<!--.*?-->\s*", "", text, flags=re.S).rstrip()
     key = src.stem
-    nav = "".join('<a href="%s.html"%s>%s</a>' % (k, ' aria-current="page"' if k == key else "", label) for k, label in NAV)
+    nav = "".join('<a href="%s.html"%s><span>%s</span></a>' % (k, ' aria-current="page"' if k == key else "", label) for k, label in NAV)
     files = ["../design-system/js/signal.js", "../design-system/js/nav.js"]
     for s in meta.get("scripts", "").split():
         files += SCRIPTS[s].split("|")
