@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>마스터링 — SNR Sound</title>
 <meta name="description" content="마스터링 전후를 같은 음량으로 비교해 들어 보세요. 곡당 요금, EP·앨범 할인.">
 <!-- 이 파일은 mockup/build.py가 만든다. 고칠 때는 mockup/src/를 고치고 다시 만든다 -->
 <link rel="stylesheet" href="../design-system/snr.css">
 </head>
 <body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-header">
   <div class="page site-header__bar">
-    <a class="site-header__logo" href="index.html" aria-label="SNR Sound 홈"><img src="../design-system/assets/logo-white.svg" alt="SNR Sound"></a>
+    <a class="site-header__logo" href="index.html" aria-label="SNR Sound 홈"><img src="../design-system/assets/logo-white.svg" alt="SNR Sound" width="139" height="34"></a>
     <nav class="site-header__nav" id="site-nav" aria-label="주요 메뉴">
       <a href="mixing.html">믹싱</a><a href="mastering.html" aria-current="page">마스터링</a><a href="recording.html">녹음</a><a href="works.html">작업</a><a href="studio.html">스튜디오</a><a href="contact.html">견적·문의</a>
     </nav>
@@ -23,9 +28,9 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="page page-intro">
-  <div class="sec-head"><div class="sec-head__big">Mastering</div><div class="sec-head__kor">마스터링</div></div>
+  <div class="sec-head"><div class="sec-head__big" aria-hidden="true">Mastering</div><h1 class="sec-head__kor">마스터링</h1></div>
   <p class="lede">재생하면서 전과 후를 바꿔 들어 보세요. 같은 위치에서 이어지고, 기본은 같은 음량입니다.</p>
 </section>
 
@@ -66,7 +71,7 @@
 <div class="page"><svg class="signal" data-peaks=".42" data-draw aria-hidden="true"><path/></svg></div>
 
 <section class="section page">
-  <div class="sec-head"><div class="sec-head__big">Credits</div><div class="sec-head__kor">마스터링한 곡</div></div>
+  <div class="sec-head"><div class="sec-head__big" aria-hidden="true">Credits</div><h2 class="sec-head__kor">마스터링한 곡</h2></div>
   <div class="split split--5-7" data-snr="works">
     <div>
       <div class="cover" data-part="cover"></div>
@@ -111,7 +116,7 @@
 <footer class="site-footer">
   <div class="page">
     <div class="site-footer__cols">
-      <div><img class="site-footer__logo" src="../design-system/assets/logo-white.svg" alt="SNR Sound">서울 마포구 망원로 70, 지하 1층 · 매일 9시–21시<br><a href="tel:050713408397">0507-1340-8397</a></div>
+      <div><img class="site-footer__logo" src="../design-system/assets/logo-white.svg" alt="SNR Sound" width="164" height="40" loading="lazy">서울 마포구 망원로 70, 지하 1층 · 매일 9시–21시<br><a href="tel:050713408397">0507-1340-8397</a></div>
       <div><b>서비스</b><a href="mixing.html">믹싱</a><a href="mastering.html">마스터링</a><a href="recording.html">녹음</a><a href="contact.html">견적·문의</a><a href="faq.html">자주 묻는 질문</a></div>
       <div><b>채널</b><a href="#">카카오톡 채널</a><a href="https://map.naver.com/p/entry/place/1582303881">네이버 플레이스</a><a href="https://www.instagram.com/snr_sound/">Instagram</a><a href="studio.html#location">오시는 길</a></div>
     </div>

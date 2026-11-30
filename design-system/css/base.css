@@ -3,7 +3,14 @@
    색은 반드시 역할 변수(--bg, --fg, --fg-2 …)로 쓴다. 그래야 [data-theme="light"] 안에서 저절로 뒤집힌다. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+/* 고정 헤더에 가리지 않게: #주소로 이동한 곳은 헤더 높이만큼 아래에 멈춘다 */
+[id] { scroll-margin-top: calc(var(--shape-header-h) + 16px); }
+/* 두 번 눌러 확대되는 지연 없애기, 누를 때 번쩍임은 옅게 */
+a, button, input, label, summary, select, textarea { touch-action: manipulation; -webkit-tap-highlight-color: rgb(127 127 127 / .2); }
+/* 제목은 줄 끝에 한 글자만 남지 않게 */
+h1, h2, h3, .hero__title, .contact__title, .cta__title, .t-h2 { text-wrap: balance; }
 body {
   background: var(--bg); color: var(--fg);
   font: 400 var(--size-body)/1.7 var(--font-body);
@@ -70,6 +77,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--fg); }
 
 /* 자리 표시: 실제 정보가 들어올 자리. 공개 전에 하나도 남으면 안 된다 */
 .ph { border-bottom: 1px dashed var(--placeholder); }
+
+/* 본문으로 건너뛰기: 키보드로 처음 Tab을 누르면 보인다 */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--fg); color: var(--bg); font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 12px; }
 
 /* 화면에는 숨기고 읽어 주는 프로그램에만 */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

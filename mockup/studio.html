@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>스튜디오 — SNR Sound</title>
 <meta name="description" content="망원동 지하 1층 SNR Sound의 방, 장비, 엔지니어, 오시는 길.">
 <!-- 이 파일은 mockup/build.py가 만든다. 고칠 때는 mockup/src/를 고치고 다시 만든다 -->
 <link rel="stylesheet" href="../design-system/snr.css">
 </head>
 <body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-header">
   <div class="page site-header__bar">
-    <a class="site-header__logo" href="index.html" aria-label="SNR Sound 홈"><img src="../design-system/assets/logo-white.svg" alt="SNR Sound"></a>
+    <a class="site-header__logo" href="index.html" aria-label="SNR Sound 홈"><img src="../design-system/assets/logo-white.svg" alt="SNR Sound" width="139" height="34"></a>
     <nav class="site-header__nav" id="site-nav" aria-label="주요 메뉴">
       <a href="mixing.html">믹싱</a><a href="mastering.html">마스터링</a><a href="recording.html">녹음</a><a href="works.html">작업</a><a href="studio.html" aria-current="page">스튜디오</a><a href="contact.html">견적·문의</a>
     </nav>
@@ -23,9 +28,9 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="page page-intro">
-  <div class="sec-head"><div class="sec-head__big">Studio</div><div class="sec-head__kor">스튜디오</div></div>
+  <div class="sec-head"><div class="sec-head__big" aria-hidden="true">Studio</div><h1 class="sec-head__kor">스튜디오</h1></div>
   <p class="lede">SNR은 Signal-to-Noise Ratio, 신호 대 잡음비의 줄임말입니다. 신호에 비해 잡음이 얼마나 적은지를 나타내는 값으로, 클수록 소리가 깨끗합니다. 하이브리드 작업 방식으로 곡의 감성은 그대로 두고, 불필요한 가공은 줄이고 꼭 필요한 디테일만 더합니다.</p>
 </section>
 
@@ -61,7 +66,7 @@
 <div class="page"><svg class="signal" data-peaks=".66" data-draw aria-hidden="true"><path/></svg></div>
 
 <section class="section page" id="engineers">
-  <div class="sec-head"><div class="sec-head__big">Engineers</div><div class="sec-head__kor">엔지니어</div></div>
+  <div class="sec-head"><div class="sec-head__big" aria-hidden="true">Engineers</div><h2 class="sec-head__kor">엔지니어</h2></div>
   <ul class="people">
     <li><div class="people__face"></div><div><h3><span class="ph">이름</span></h3><div class="people__role caption">Mixing · Mastering</div><p><span class="ph">OO스튜디오에서 9년 일했고 2023년에 이 방을 열었습니다.</span></p></div>
       <div class="people__credits">아티스트 A — Title Track (Mix)<br>아티스트 F — 바다 (Mix, Master)<br>아티스트 K — Gravity (Master)<br><a class="link" href="#">참여작 전체</a></div></li>
@@ -83,7 +88,7 @@
 <footer class="site-footer">
   <div class="page">
     <div class="site-footer__cols">
-      <div><img class="site-footer__logo" src="../design-system/assets/logo-white.svg" alt="SNR Sound">서울 마포구 망원로 70, 지하 1층 · 매일 9시–21시<br><a href="tel:050713408397">0507-1340-8397</a></div>
+      <div><img class="site-footer__logo" src="../design-system/assets/logo-white.svg" alt="SNR Sound" width="164" height="40" loading="lazy">서울 마포구 망원로 70, 지하 1층 · 매일 9시–21시<br><a href="tel:050713408397">0507-1340-8397</a></div>
       <div><b>서비스</b><a href="mixing.html">믹싱</a><a href="mastering.html">마스터링</a><a href="recording.html">녹음</a><a href="contact.html">견적·문의</a><a href="faq.html">자주 묻는 질문</a></div>
       <div><b>채널</b><a href="#">카카오톡 채널</a><a href="https://map.naver.com/p/entry/place/1582303881">네이버 플레이스</a><a href="https://www.instagram.com/snr_sound/">Instagram</a><a href="studio.html#location">오시는 길</a></div>
     </div>

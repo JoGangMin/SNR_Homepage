@@ -4,7 +4,7 @@ description: 작업을 고르면 예상 금액이 바로 나옵니다. 카카오
 scripts: brief
 -->
 <section class="page page-intro">
-  <div class="sec-head"><div class="sec-head__big">Contact</div><div class="sec-head__kor">견적과 문의</div></div>
+  <div class="sec-head"><div class="sec-head__big" aria-hidden="true">Contact</div><h1 class="sec-head__kor">견적과 문의</h1></div>
   <p class="lede">고르는 대로 예상 금액이 나옵니다. 다 고르면 이 내용 그대로 보내 주세요. 다시 물어볼 일이 줄어 답이 빨라집니다.</p>
 </section>
 
@@ -47,12 +47,12 @@ scripts: brief
       <li class="brief__step"><div>
         <p class="brief__q">어떤 느낌을 원하세요</p>
         <div class="fields">
-          <label class="field field--wide"><span class="field__label">레퍼런스 곡 (링크나 "아티스트 – 곡 제목")</span><input class="input" name="ref" placeholder="https://youtu.be/… 또는 아이유 – 밤편지"></label>
-          <label class="field"><span class="field__label">원하는 날짜</span><input class="input" name="date" placeholder="예: 12월 둘째 주, 발매일 1월 10일"></label>
+          <label class="field field--wide"><span class="field__label">레퍼런스 곡 (링크나 "아티스트 – 곡 제목")</span><input class="input" name="ref" autocomplete="off" placeholder="https://youtu.be/… 또는 아이유 – 밤편지"></label>
+          <label class="field"><span class="field__label">원하는 날짜</span><input class="input" name="date" autocomplete="off" placeholder="예: 12월 둘째 주, 발매일 1월 10일"></label>
           <label class="field"><span class="field__label">이름</span><input class="input" name="name" autocomplete="name"></label>
           <label class="field"><span class="field__label">연락처</span><input class="input" name="contact" autocomplete="tel" placeholder="전화나 이메일"></label>
-          <label class="field"><span class="field__label">트랙 수</span><input class="input" name="tracks" placeholder="모르면 비워 두세요"></label>
-          <label class="field field--wide"><span class="field__label">더 하고 싶은 말</span><textarea class="input" name="memo" placeholder="곡 길이, 장르, 걱정되는 부분 등"></textarea></label>
+          <label class="field"><span class="field__label">트랙 수</span><input class="input" name="tracks" autocomplete="off" placeholder="모르면 비워 두세요"></label>
+          <label class="field field--wide"><span class="field__label">더 하고 싶은 말</span><textarea class="input" name="memo" autocomplete="off" placeholder="곡 길이, 장르, 걱정되는 부분 등"></textarea></label>
         </div>
       </div></li>
     </ol>

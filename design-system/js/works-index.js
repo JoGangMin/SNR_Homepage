@@ -82,6 +82,12 @@
         filter = chip.dataset.filter;
         chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip); });
         apply();
+        // 고른 필터를 주소에 남긴다(새로고침·공유해도 같은 목록)
+        if (window.history && history.replaceState) {
+          var u = new URL(location.href);
+          if (filter === "ALL") u.searchParams.delete("role"); else u.searchParams.set("role", filter);
+          history.replaceState(null, "", u);
+        }
       });
     });
     if (search) search.addEventListener("input", apply);
