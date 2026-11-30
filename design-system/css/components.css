@@ -259,7 +259,8 @@
 /* 로고 아래 소개 한 줄: 휴대폰에서만(로고가 가로로 길어 아래가 비기 때문) */
 .hero__lead { display: none; }
 @media (max-width: 960px) {
-  .hero__lead { display: block; margin: clamp(28px, 7vw, 48px) auto 0; max-width: 20em; text-align: center; font-family: var(--font-korean); font-weight: 500; font-size: 17px; line-height: 1.55; letter-spacing: -.01em; color: var(--fg-2); text-wrap: balance; }
+  .hero__lead { display: block; margin: clamp(28px, 7vw, 48px) auto 0; max-width: 20em; text-align: center; font-family: var(--font-korean); font-weight: 700; font-size: 16px; line-height: 1.55; letter-spacing: -.01em; color: var(--fg); text-wrap: balance;
+    transform: skewX(-10deg); /* 로고 글자(Montserrat 이탤릭)와 같은 기울기. 한글 글꼴엔 기울인 꼴이 없어 형태를 기울인다 */ }
 }
 .hero__place { font-size: var(--size-meta); color: var(--fg-3); }
 .hero__readout { font-family: var(--font-latin); font-style: italic; font-weight: 700; font-size: 12px; letter-spacing: .08em; color: var(--fg-3); }
