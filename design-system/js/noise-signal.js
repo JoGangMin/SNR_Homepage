@@ -9,6 +9,7 @@
          <svg class="logo-live__mark" viewBox="0 0 312.93 76.55"><path d="(assets/logo-wordmark.svg의 글자)"/></svg></div>
    </section>
    data-shape를 빼면 폭에 맞춘 일반 테두리(data-peaks로 피크 위치)를 그린다.
+   data-repeat="4000": 4초마다 잡음이 다시 일었다 걷힌다(기본은 휴대폰·태블릿에서만).
    움직임 줄이기를 켠 사용자에게는 처음부터 깨끗한 신호선만 보인다. */
 (function () {
   var SNR = (window.SNR = window.SNR || {});
@@ -52,7 +53,7 @@
     function draw() { var now = performance.now(); render(now, reduce || start === null ? (start === null ? 0 : 1) : Math.min(1, (now - start) / DUR), true); }
     function render(now, k, loop) {
       var ease = 1 - Math.pow(1 - k, 3);
-      var amp = (1 - ease) * H * 0.14, v = frame(), step = 3 * dpr, seg = 0, live = amp > 0.5;
+      var amp = (1 - ease) * H * 0.14, v = frame(), step = 3 * dpr, seg = 0, live = k < 1; // 끝(k=1)까지 그려야 선이 로고와 정확히 겹치고 숫자도 96에서 멈춘다
       cx.clearRect(0, 0, W, H);
       cx.strokeStyle = getComputedStyle(root).color; cx.lineWidth = Math.max(2 * dpr, W * 0.0042);
       if (logoMode) { // 로고와 같은 굵기·둥근 꺾임, 양끝은 로고처럼 가로로 자른다
@@ -101,6 +102,19 @@
       io.observe(root);
     } else { start = 0; render(0, 1, false); }
     this.replay = go;
+
+    // 되풀이(선택): data-repeat="4000"이면 그 간격(ms)마다 잡음이 반쯤 다시 일었다가 걷힌다.
+    // data-repeat-media 조건(기본: 휴대폰·태블릿)일 때만, 화면에 보이고 탭이 열려 있을 때만 움직인다.
+    var every = +root.dataset.repeat, visible = true;
+    if (every && !reduce) {
+      var when = window.matchMedia(root.dataset.repeatMedia || "(max-width: 960px), (hover: none)");
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(root);
+      setInterval(function () {
+        if (!when.matches || !visible || document.hidden || start === null) return;
+        start = performance.now() - DUR * 0.2; // 처음부터가 아니라 잡음 절반쯤에서 시작
+        run();
+      }, every);
+    }
   }
 
   SNR.NoiseSignal = NoiseSignal;
